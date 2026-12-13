@@ -1,5 +1,10 @@
 # custoshome-website
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-wordmark-dark.svg">
+  <img src="docs/logo/logo-wordmark.svg" alt="CustosHome" width="300">
+</picture>
+
 The website of [CustosHome](https://github.com/motom001/custoshome) at [custoshome.de](https://custoshome.de): what CustosHome is, how to install it, and which packages there are.
 
 **English** · [Deutsch](README.de.md)
