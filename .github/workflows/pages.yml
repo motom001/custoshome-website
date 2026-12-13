@@ -1,0 +1,98 @@
+name: Pages
+
+# Builds the website and the manual and publishes them on GitHub Pages.
+# The screenshots of the manual are taken from the newest CustosHome image (channel "next") with made-up data:
+# once a week, by hand, or when no earlier ones are cached. A push to main reuses the newest cached ones.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          cache: npm
+      - run: npm ci
+
+      - name: Restore the newest screenshots
+        id: cached
+        if: github.event_name == 'push'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: assets/screenshots
+          key: screenshots-${{ github.run_id }}
+          restore-keys: screenshots-
+
+      - name: Start CustosHome with made-up data
+        id: custoshome
+        if: github.event_name != 'push' || steps.cached.outputs.cache-matched-key == ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/custoshome-data"
+          # A made-up system for "Found": an AdGuard Home container without any settings.
+          docker run -d --name adguard-demo adguard/adguardhome
+          docker run -d --name custoshome -p 127.0.0.1:3000:3000 \
+            -v "$RUNNER_TEMP/custoshome-data:/data" \
+            -v /var/run/docker.sock:/var/run/docker.sock:ro \
+            ghcr.io/motom001/custoshome:next
+          for i in $(seq 1 60); do
+            code=$(docker logs custoshome 2>&1 | grep -oE 'Setup code for CustosHome: +[A-Z0-9-]+' | awk '{print $NF}' | tail -1)
+            [ -n "$code" ] && break
+            sleep 2
+          done
+          [ -n "$code" ] || { docker logs custoshome; exit 1; }
+          echo "::add-mask::$code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Take the screenshots
+        if: steps.custoshome.outcome == 'success'
+        env:
+          CUSTOSHOME_URL: http://localhost:3000
+          CUSTOSHOME_SETUP_CODE: ${{ steps.custoshome.outputs.code }}
+        run: |
+          npx playwright install --with-deps chromium
+          npm run screenshots
+
+      - name: Keep the screenshots for the next pushes
+        if: steps.custoshome.outcome == 'success'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: assets/screenshots
+          key: screenshots-${{ github.run_id }}
+
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

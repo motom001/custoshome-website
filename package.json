@@ -1,0 +1,26 @@
+{
+  "name": "custoshome-website",
+  "private": true,
+  "description": "The website and the manual of CustosHome, published on GitHub Pages",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm test && npm run build"
+  },
+  "dependencies": {
+    "marked": "^18.4.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "vitest": "^5.1.2"
+  }
+}
