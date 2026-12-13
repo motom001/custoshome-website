@@ -5,13 +5,27 @@
   <img src="docs/logo/logo-wordmark.svg" alt="CustosHome" width="300">
 </picture>
 
-Die Webseite von [CustosHome](https://github.com/motom001/custoshome) unter [custoshome.de](https://custoshome.de): was CustosHome ist, wie man es installiert und welche Pakete es gibt.
+Die Webseite von [CustosHome](https://github.com/motom001/custoshome) auf GitHub Pages ([motom001.github.io/custoshome-website](https://motom001.github.io/custoshome-website/); später custoshome.de): was CustosHome ist, wie man es installiert und welche Pakete es gibt.
 
 [English](README.md) · **Deutsch**
 
 ## Stand
 
-Frühe Planung. Es gibt noch keine Seite.
+Startseite und Handbuch (Deutsch und Englisch) entstehen aus `content/` und werden vom Workflow `Pages` bei jedem Push auf main und einmal pro Woche veröffentlicht. Die Bildschirmfotos des Handbuchs entstehen jede Woche neu aus dem neuesten CustosHome-Image (`next`) mit erfundenen Daten; sie liegen nicht im Repository.
+
+## Selbst bauen
+
+```sh
+npm ci
+npm run build          # dist/, ohne Bildschirmfotos: das Handbuch zeigt Platzhalter
+npm run screenshots    # braucht ein laufendes, frisches CustosHome: CUSTOSHOME_URL, CUSTOSHOME_SETUP_CODE
+npm run check          # Format, Tests, Bauen
+```
+
+- Texte der Startseite: `content/home.mjs`. Handbuch: `content/manual/<lang>/*.md`, Reihenfolge und Titel in `content/manual.mjs`.
+- Die Pfade des Handbuchs sind die, auf die CustosHome mit seinen **?**-Symbolen verlinkt (`/{lang}/manual/<slug>/`); nicht umbenennen.
+- Ein Bildschirmfoto in einer Handbuchseite: `![Bildunterschrift](shot:name)`, aufgenommen von `scripts/screenshots.mjs`.
+- Symbole: [Lucide](https://lucide.dev) (ISC), in `assets/icons/`.
 
 ## Regeln
 

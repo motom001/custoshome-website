@@ -5,13 +5,27 @@
   <img src="docs/logo/logo-wordmark.svg" alt="CustosHome" width="300">
 </picture>
 
-The website of [CustosHome](https://github.com/motom001/custoshome) at [custoshome.de](https://custoshome.de): what CustosHome is, how to install it, and which packages there are.
+The website of [CustosHome](https://github.com/motom001/custoshome) on GitHub Pages ([motom001.github.io/custoshome-website](https://motom001.github.io/custoshome-website/); later custoshome.de): what CustosHome is, how to install it, and which packages there are.
 
 **English** · [Deutsch](README.de.md)
 
 ## Status
 
-Early planning. There is no site yet.
+The start page and the manual (German and English) are built from `content/` and published by the workflow `Pages` on every push to main and once a week. The screenshots of the manual are taken each week from the newest CustosHome image (`next`) with made-up data; they are not stored in the repository.
+
+## Build it yourself
+
+```sh
+npm ci
+npm run build          # dist/, without screenshots: the manual shows placeholders
+npm run screenshots    # needs a running, fresh CustosHome: CUSTOSHOME_URL, CUSTOSHOME_SETUP_CODE
+npm run check          # format, tests, build
+```
+
+- Start page texts: `content/home.mjs`. Manual: `content/manual/<lang>/*.md`, order and titles in `content/manual.mjs`.
+- The slugs of the manual are the ones CustosHome links from its **?** icons (`/{lang}/manual/<slug>/`); do not rename them.
+- A screenshot in a manual page: `![Caption](shot:name)`, taken by `scripts/screenshots.mjs`.
+- Icons: [Lucide](https://lucide.dev) (ISC), in `assets/icons/`.
 
 ## Rules
 
