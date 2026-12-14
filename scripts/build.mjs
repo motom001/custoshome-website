@@ -193,45 +193,63 @@ ${body}
 /** The star: systems of the home on the left, CustosHome in the middle, AI assistants on the right. */
 function star(lang) {
   const s = HOME[lang].star;
+  // Each line names what the package really speaks: CustosHome is more than an MCP proxy (#4).
+  const de = lang === "de";
   const left = [
-    ["container", "Docker"],
-    ["house", "Home Assistant"],
-    ["lightbulb", "Hue"],
-    ["network", "Omada"],
-    ["hard-drive", "NAS"],
-    ["shield", "AdGuard"],
-    ["tv", "TVHeadend"],
+    ["container", "Docker", de ? "Docker-API (Socket)" : "Docker API (socket)"],
+    ["house", "Home Assistant", "REST + WebSocket"],
+    ["lightbulb", "Hue", "CLIP API v2"],
+    ["network", "Omada", "Open API (REST)"],
+    ["hard-drive", "NAS", de ? "HTTP-API (UGOS)" : "HTTP API (UGOS)"],
+    ["shield", "AdGuard", "HTTP API"],
+    ["tv", "TVHeadend", "HTTP API"],
+    ["router", "FRITZ!Box", "TR-064 (SOAP)"],
+    ["radio", "Zigbee2MQTT", "MQTT / WebSocket"],
+    ["box", "DomusVox", de ? "MCP, durchgereicht" : "MCP, passed through"],
   ];
   const right = [
-    ["sparkles", "Claude"],
-    ["code", "Claude Code"],
-    ["message-square", lang === "de" ? "andere" : "others"],
+    ["sparkles", "Claude", "MCP"],
+    ["code", "Claude Code", "MCP"],
+    ["message-square", de ? "andere" : "others", "MCP"],
+    ["terminal", de ? "Skripte" : "Scripts", "REST API"],
   ];
-  const W = 760;
-  const H = 360;
+  const W = 860;
+  const H = 480;
   const hub = { x: W / 2, y: H / 2 };
   const ly = (i, n) => 30 + (i * (H - 60)) / (n - 1);
-  const ry = (i, n) => 90 + (i * (H - 180)) / (n - 1);
+  const ry = (i, n) => 110 + (i * (H - 220)) / (n - 1);
   const node = (x, y, ic, label, cls) =>
-    `<g class="node ${cls}" transform="translate(${x} ${y})"><rect x="-62" y="-17" width="124" height="34" rx="17"/><g transform="translate(-52 -9) scale(0.75)">${icon(
+    `<g class="node ${cls}" transform="translate(${x} ${y})"><rect x="-70" y="-17" width="140" height="34" rx="17"/><g transform="translate(-60 -9) scale(0.75)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon(
       ic,
     )
       .replace(/<svg[^>]*>/, "")
-      .replace("</svg>", "")}</g><text x="-28" y="5">${e(label)}</text></g>`;
+      .replace("</svg>", "")}</g><text x="-36" y="5">${e(label)}</text></g>`;
   const lines = [
     ...left.map(
       (_, i) =>
-        `<path class="edge in" d="M ${130 + 62} ${ly(i, left.length)} C ${W / 2 - 120} ${ly(i, left.length)}, ${W / 2 - 150} ${hub.y}, ${hub.x - 90} ${hub.y}"/>`,
+        `<path class="edge in" d="M ${130 + 70} ${ly(i, left.length)} C ${W / 2 - 120} ${ly(i, left.length)}, ${W / 2 - 150} ${hub.y}, ${hub.x - 90} ${hub.y}"/>`,
     ),
     ...right.map(
       (_, i) =>
-        `<path class="edge out" d="M ${hub.x + 90} ${hub.y} C ${W / 2 + 150} ${hub.y}, ${W / 2 + 120} ${ry(i, right.length)}, ${W - 130 - 62} ${ry(i, right.length)}"/>`,
+        `<path class="edge out" d="M ${hub.x + 90} ${hub.y} C ${W / 2 + 150} ${hub.y}, ${W / 2 + 120} ${ry(i, right.length)}, ${W - 130 - 70} ${ry(i, right.length)}"/>`,
+    ),
+  ].join("");
+  // The protocol on each line, just beside its system or assistant.
+  const protocols = [
+    ...left.map(
+      ([, , p], i) =>
+        `<text class="protocol" x="${130 + 78}" y="${ly(i, left.length) - 7}">${e(p)}</text>`,
+    ),
+    ...right.map(
+      ([, , p], i) =>
+        `<text class="protocol end" x="${W - 130 - 78}" y="${ry(i, right.length) - 7}">${e(p)}</text>`,
     ),
   ].join("");
   return `<figure class="star">
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="star-title">
         <title id="star-title">${e(`${s.home} → ${s.hub} → ${s.assistants}`)}</title>
         ${lines}
+        ${protocols}
         ${left.map(([ic, l], i) => node(130, ly(i, left.length), ic, l, "system")).join("")}
         ${right.map(([ic, l], i) => node(W - 130, ry(i, right.length), ic, l, "assistant")).join("")}
         <g class="hub" transform="translate(${hub.x} ${hub.y})"><rect x="-90" y="-52" width="180" height="104" rx="22"/><image href="ASSETS/logo-mark-dark.svg" x="-18" y="-44" width="36" height="36"/><text y="14" class="hub-name">${e(s.hub)}</text><text y="34" class="hub-sub">${e(s.hubSub)}</text></g>
