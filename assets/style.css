@@ -278,6 +278,20 @@ section.band::before {
     stroke: var(--accent);
   }
 }
+.star .protocol {
+  fill: var(--quiet);
+  /* A halo in the page colour keeps the label readable where lines cross it. */
+  paint-order: stroke;
+  stroke: var(--band);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font:
+    500 10.5px system-ui,
+    sans-serif;
+}
+.star .protocol.end {
+  text-anchor: end;
+}
 .star .hub rect {
   fill: var(--navy);
 }
