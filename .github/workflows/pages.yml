@@ -52,7 +52,7 @@ jobs:
             -v "$RUNNER_TEMP/custoshome-data:/data" \
             -v /var/run/docker.sock:/var/run/docker.sock:ro \
             ghcr.io/motom001/custoshome:next
-          for i in $(seq 1 60); do
+          for _ in $(seq 1 60); do
             code=$(docker logs custoshome 2>&1 | grep -oE 'Setup code for CustosHome: +[A-Z0-9-]+' | awk '{print $NF}' | tail -1)
             [ -n "$code" ] && break
             sleep 2
