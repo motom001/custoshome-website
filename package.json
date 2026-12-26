@@ -16,7 +16,7 @@
     "check": "npm run format:check && npm test && npm run build"
   },
   "dependencies": {
-    "marked": "^18.4.1"
+    "marked": "^18.4.2"
   },
   "devDependencies": {
     "playwright": "^1.66.0",
