@@ -39,7 +39,7 @@ describe("the website", () => {
 
   it("keeps the slugs CustosHome links to from its ? icons", () => {
     const slugs = MANUAL.map((x) => x.slug);
-    for (const s of ["packages", "connections", "rights", "ai-assistants", "versions"])
+    for (const s of ["packages", "connections", "rights", "ai-assistants", "backup", "versions"])
       expect(slugs).toContain(s);
   });
 
