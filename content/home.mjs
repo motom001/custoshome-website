@@ -39,7 +39,7 @@ export const HOME = {
         [
           "shield-check",
           "Berechtigungen je Werkzeug",
-          "Eine Matrix zeigt jeden angebundenen KI-Assistenten und jedes Werkzeug. Ein neuer Assistent darf nur lesen; mehr erlaubst du ausdrücklich.",
+          "Eine Tabelle zeigt jeden angebundenen KI-Assistenten und jedes Werkzeug. Ein neuer Assistent darf nur lesen; mehr erlaubst du ausdrücklich.",
         ],
         [
           "hand",
@@ -136,7 +136,7 @@ export const HOME = {
         [
           "shield-check",
           "Rights per tool",
-          "A matrix shows every connected AI assistant and every tool. A new assistant may only read; you allow more on purpose.",
+          "One table shows every connected AI assistant and every tool. A new assistant may only read; you allow more on purpose.",
         ],
         [
           "hand",
