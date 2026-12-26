@@ -1,28 +1,40 @@
 # Berechtigungen
 
-Hier legst du fest, wer was mit welchem Paket darf. Die Spalten sind die zugelassenen KI-Assistenten, die Rollen und auf Wunsch die Personen; die Zeilen sind die Pakete mit ihren Gruppen und Werkzeugen.
+Hier legst du in einer Tabelle fest, wer was mit welchem Paket darf. Die Spalten sind die KI-Assistenten, die API-Schlüssel und auf Wunsch die Personen; die Zeilen sind die Pakete mit ihren Verbindungen, Gruppen und Werkzeugen. Am Anfang ist alles zugeklappt.
 
 ![Die Berechtigungen: Assistenten in den Spalten, Pakete und Werkzeuge in den Zeilen](shot:rights)
 
-## Die Stufen
+## Die fünf Rechte
 
-| Stufe                      | Bedeutung                                                                         |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| Keins                      | der Assistent sieht das Werkzeug nicht                                            |
-| Lesen                      | er darf lesende Werkzeuge aufrufen                                                |
-| Schreiben nach Bestätigung | ändernde Werkzeuge zeigen erst eine Vorschau; ausgeführt wird erst nach deinem Ja |
-| Schreiben                  | ändernde Werkzeuge laufen ohne Rückfrage                                          |
-| Standard des Werkzeugs     | was das Paket für das Werkzeug vorsieht                                           |
+| Zeichen | Recht     | Beispiel                               |
+| ------- | --------- | -------------------------------------- |
+| C       | Anlegen   | eine neue Automation                   |
+| R       | Lesen     | Geräte auflisten, ein Protokoll zeigen |
+| U       | Ändern    | ein Gerät umbenennen                   |
+| D       | Löschen   | ein Gerät entfernen                    |
+| X       | Ausführen | Licht schalten, neu starten            |
 
-Eine Stufe an einem Paket gilt für alles darunter, solange eine Gruppe oder ein Werkzeug keine eigene setzt. **Alle setzen …** setzt eine ganze Zeile oder Spalte auf einmal. Gespeichert wird erst mit **Berechtigungen speichern**.
+Eine Zeile zeigt nur die Rechte, die ihre Werkzeuge brauchen. `C` heißt erlaubt, wobei der Assistent vor jeder Änderung fragt, `C!` erlaubt ohne Rückfrage, `C 1/2` teilweise erlaubt und `−C` nicht erlaubt.
+
+## Ein Klick gilt sofort
+
+Ein Klick auf ein Zeichen erlaubt das Recht oder nimmt es weg, für die Zeile und alles darunter. Speichern musst du nicht. Entziehen und Lesen gehen ohne Rückfrage; bevor ein Assistent etwas ändern darf, nennt CustosHome dir die Werkzeuge und fragt einmal.
+
+Unter **Letzte Änderungen** steht jede Änderung und lässt sich zurücknehmen.
+
+Sagt ein Paket nicht, was ein änderndes Werkzeug tut, braucht es C, U, D und X zusammen. Ein Werkzeug, das ein Paket für KI-Assistenten sperrt, bleibt zu, bis du es in seiner eigenen Zeile erlaubst.
+
+## Wenn ein Update etwas anders einstuft
+
+Ein Update gibt niemandem von selbst mehr Rechte. Sagt es etwas anderes darüber, was ein Werkzeug tut, zählt beides zusammen, bis du es in der Zeile des Werkzeugs mit **Übernehmen** bestätigst. Dort steht je Aktion, was sie bisher brauchte und was sie jetzt braucht.
 
 ## Neue KI-Assistenten
 
-Die Spalte **Neue KI-Assistenten** sagt, was ein Assistent gleich nach dem Zulassen darf, bis du seine eigene Spalte setzt. Ab Werk ist das **Lesen**.
+Die Spalte **Neue KI-Assistenten** ist die Vorlage für jeden künftigen Assistenten. Ab Werk darf er nur lesen. Ein Klick dort ändert nichts an Assistenten, die schon zugelassen sind.
 
 ## Bestätigung vor dem Ändern {#bestaetigung}
 
-Steht ein Werkzeug auf „Schreiben nach Bestätigung“, gibt es beim ersten Aufruf nur eine Vorschau zurück: was sich ändern würde. Der Assistent zeigt sie dir; erst wenn du zustimmst, ruft er das Werkzeug mit einem Bestätigungsschlüssel erneut auf. Der Schlüssel gilt fünf Minuten, nur einmal und nur für genau diese Angaben. Beide Schritte stehen im Protokoll.
+Ist eine Änderung mit Rückfrage erlaubt, gibt der erste Aufruf nur eine Vorschau zurück: was sich ändern würde. Der Assistent zeigt sie dir; erst wenn du zustimmst, ruft er das Werkzeug mit einem Bestätigungsschlüssel erneut auf. Der Schlüssel gilt fünf Minuten, nur einmal und nur für genau diese Angaben. Beide Schritte stehen im Protokoll.
 
 ## Die Obergrenze
 

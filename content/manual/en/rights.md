@@ -1,28 +1,40 @@
 # Rights
 
-Here you decide who may do what with which package. The columns are the approved AI assistants, the roles and, if you like, the people; the rows are the packages with their groups and tools.
+Here you decide in one table who may do what with which package. The columns are the AI assistants, the API keys and, if you like, the people; the rows are the packages with their connections, groups and tools. At first everything is folded.
 
 ![The rights: assistants in the columns, packages and tools in the rows](shot:rights)
 
-## The levels
+## The five rights
 
-| Level                    | Meaning                                                                        |
-| ------------------------ | ------------------------------------------------------------------------------ |
-| None                     | the assistant does not see the tool                                            |
-| Read                     | it may call tools that read                                                    |
-| Write after confirmation | tools that change something first show a preview; they run only after your yes |
-| Write                    | tools that change something run without asking                                 |
-| Tool default             | what the package intends for the tool                                          |
+| Mark | Right   | Example                  |
+| ---- | ------- | ------------------------ |
+| C    | Create  | a new automation         |
+| R    | Read    | list devices, show a log |
+| U    | Update  | rename a device          |
+| D    | Delete  | remove a device          |
+| X    | Execute | switch a light, restart  |
 
-A level on a package holds for everything below it, as long as a group or tool does not set its own. **Set all …** sets a whole row or column at once. Nothing is stored until **Save rights**.
+A row shows only the rights its tools need. `C` means allowed, with the assistant asking before each change, `C!` allowed without asking, `C 1/2` partly allowed and `−C` not allowed.
+
+## A click holds at once
+
+A click on a mark allows the right or takes it away, for the row and everything below. There is nothing to save. Taking away and reading need no question; before an assistant may change something, CustosHome names the tools and asks once.
+
+**Last changes** lists every change, and each can be taken back.
+
+When a package does not say what a changing tool does, the tool needs C, U, D and X together. A tool its package locks for AI assistants stays closed until you allow it in its own row.
+
+## When an update says something else
+
+An update never gives anybody more rights by itself. When it says something else about what a tool does, both count together until you confirm it with **Accept** in the row of the tool. There you see for each action what it needed before and what it needs now.
 
 ## New AI assistants
 
-The column **New AI assistants** says what an assistant may do right after it was approved, until you set its own column. Out of the box that is **Read**.
+The column **New AI assistants** is the start of every assistant to come. Out of the box it may only read. A click there changes nothing for assistants already approved.
 
 ## Confirmation before changes {#confirmation}
 
-When a tool is set to "Write after confirmation", its first call returns only a preview: what would change. The assistant shows it to you; only when you agree does it call the tool again with a confirmation key. The key holds for five minutes, once, and only for exactly these inputs. Both steps are in the log.
+When a change is allowed with a question, the first call returns only a preview: what would change. The assistant shows it to you; only when you agree does it call the tool again with a confirmation key. The key holds for five minutes, once, and only for exactly these inputs. Both steps are in the log.
 
 ## The upper limit
 
