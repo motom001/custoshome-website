@@ -12,20 +12,23 @@ CustosHome ist ein Tor zwischen deinem KI-Assistenten und den Systemen deines Zu
 4. [Verbindungen](connections/): je Gerät oder Dienst eine Verbindung mit Adresse und Zugangsdaten.
 5. [Berechtigungen](rights/): festlegen, welcher Assistent welches Werkzeug nutzen darf.
 6. [Übersicht und Gefunden](overview/): was zu tun ist und was CustosHome im Heimnetz erkannt hat.
-7. [Versionen und Updates](versions/), [Mein Konto](account/) und [Deine Daten und Sicherheit](privacy/).
+7. [Sicherung](backup/): CustosHome sichern und wiederherstellen.
+8. [Versionen und Updates](versions/), [Mein Konto](account/) und [Deine Daten und Sicherheit](privacy/).
 
 ## Die Werkbank
 
 Nach der Anmeldung landest du in der **Werkbank**. Links stehen die Bereiche, in der Mitte die Liste des Bereichs, rechts das, was du gerade bearbeitest. Hinter jeder Überschrift steht ein kleines **?** – es öffnet die passende Seite dieses Handbuchs.
 
-| Bereich        | Wofür                                                        |
-| -------------- | ------------------------------------------------------------ |
-| Übersicht      | Hinweise, die Version und alles, was CustosHome gefunden hat |
-| Pakete         | Pakete aus dem Katalog oder aus einer Datei installieren     |
-| Verbindungen   | je Gerät eine Verbindung mit Namen, Adresse und Anmeldung    |
-| Berechtigungen | wer was mit welchem Werkzeug darf                            |
-| KI-Assistenten | die Adresse für Assistenten und die zugelassenen Assistenten |
-| Versionen      | welche Version läuft, ob es eine neuere gibt, Bestandteile   |
+| Bereich         | Wofür                                                        |
+| --------------- | ------------------------------------------------------------ |
+| Übersicht       | Hinweise, die Version und alles, was CustosHome gefunden hat |
+| Pakete          | Pakete aus dem Katalog oder aus einer Datei installieren     |
+| Verbindungen    | je Gerät eine Verbindung mit Namen, Adresse und Anmeldung    |
+| Berechtigungen  | wer was mit welchem Werkzeug darf                            |
+| KI-Assistenten  | die Adresse für Assistenten und die zugelassenen Assistenten |
+| Sicherung       | CustosHome jede Nacht sichern und wiederherstellen           |
+| Verschlüsselung | das Notfallblatt mit dem Schlüssel                           |
+| Versionen       | welche Version läuft, ob es eine neuere gibt, Bestandteile   |
 
 ## Wörter, die oft vorkommen
 

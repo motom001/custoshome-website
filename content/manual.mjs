@@ -12,6 +12,7 @@ export const MANUAL = [
   { slug: "connections", de: "Verbindungen", en: "Connections" },
   { slug: "rights", de: "Berechtigungen", en: "Rights" },
   { slug: "overview", de: "Übersicht und Gefunden", en: "Overview and Found" },
+  { slug: "backup", de: "Sicherung", en: "Backup" },
   { slug: "versions", de: "Versionen und Updates", en: "Versions and updates" },
   { slug: "account", de: "Mein Konto", en: "My account" },
   { slug: "privacy", de: "Deine Daten und Sicherheit", en: "Your data and security" },

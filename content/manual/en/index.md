@@ -12,7 +12,8 @@ CustosHome is a gate between your AI assistant and the systems of your home. It 
 4. [Connections](connections/): one connection per device or service, with its address and credentials.
 5. [Rights](rights/): decide which assistant may use which tool.
 6. [Overview and Found](overview/): what needs doing and what CustosHome has recognised in your home network.
-7. [Versions and updates](versions/), [My account](account/) and [Your data and security](privacy/).
+7. [Backup](backup/): back up CustosHome and restore it.
+8. [Versions and updates](versions/), [My account](account/) and [Your data and security](privacy/).
 
 ## The Workbench
 
@@ -25,6 +26,8 @@ After signing in you land in the **Workbench**. The areas are on the left, the l
 | Connections   | one connection per device, with name, address and sign-in    |
 | Rights        | who may do what with which tool                              |
 | AI assistants | the address for assistants and the approved assistants       |
+| Backup        | back up CustosHome every night and restore it                |
+| Encryption    | the emergency sheet with the key                             |
 | Versions      | which version runs, whether there is a newer one, components |
 
 ## Words you will meet often
