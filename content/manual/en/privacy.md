@@ -15,6 +15,10 @@ CustosHome is built so that you stay in control: of your systems, your credentia
 
 Every call is written down: which assistant, for which person, when, which tool, with which inputs, and whether it was allowed, refused or confirmed. The entries are chained and can only be added to; a changed entry shows up when the chain is checked. An admin may trim old entries – that is logged too.
 
+## Notifications
+
+When you switch on [notifications](../approvals/), CustosHome sends them encrypted through the push service of your browser maker. It learns that and when one comes and from which address, but not the text.
+
 ## Packages
 
 Packages come from a signed catalogue. Their code runs in a sealed-off WebAssembly sandbox without file access and reaches only the addresses from its settings. What a package may do is shown in the preview before installing.

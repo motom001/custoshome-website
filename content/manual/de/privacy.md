@@ -15,6 +15,10 @@ CustosHome ist dafür gebaut, dass du die Kontrolle behältst: über deine Syste
 
 Jeder Aufruf wird aufgeschrieben: welcher Assistent, für welche Person, wann, welches Werkzeug, mit welchen Angaben, und ob er erlaubt, abgelehnt oder bestätigt wurde. Die Einträge sind verkettet und lassen sich nur ergänzen; ein geänderter Eintrag fällt bei der Prüfung der Kette auf. Ein Admin darf alte Einträge kürzen – auch das wird protokolliert.
 
+## Mitteilungen
+
+Schaltest du [Mitteilungen](../approvals/) ein, schickt CustosHome sie verschlüsselt über den Push-Dienst deines Browser-Herstellers. Er erfährt, dass und wann eine kommt und von welcher Adresse, aber nicht den Text.
+
 ## Pakete
 
 Pakete kommen aus einem signierten Katalog. Ihr Code läuft in einer abgeschotteten WebAssembly-Umgebung ohne Dateizugriff und erreicht nur die Adressen aus seinen Einstellungen. Was ein Paket darf, zeigt die Vorschau vor dem Installieren.

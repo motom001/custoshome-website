@@ -14,7 +14,7 @@ Here you decide in one table who may do what with which package. The columns are
 | D    | Delete  | remove a device          |
 | X    | Execute | switch a light, restart  |
 
-A row shows only the rights its tools need. `C` means allowed, with the assistant asking before each change, `C!` allowed without asking, `C 1/2` partly allowed and `−C` not allowed.
+A row shows only the rights its tools need. `C` means allowed, with CustosHome asking you before each change, `C!` allowed without asking, `C 1/2` partly allowed and `−C` not allowed.
 
 ## A click holds at once
 
@@ -34,7 +34,9 @@ The column **New AI assistants** is the start of every assistant to come. Out of
 
 ## Confirmation before changes {#confirmation}
 
-When a change is allowed with a question, the first call returns only a preview: what would change. The assistant shows it to you; only when you agree does it call the tool again with a confirmation key. The key holds for five minutes, once, and only for exactly these inputs. Both steps are in the log.
+When a change is allowed with a question, the call of an AI assistant waits until you allow it yourself in CustosHome; a notification tells you. More under [Approvals and notifications](../approvals/).
+
+Programs with an API key get a preview and a confirmation key first instead. The key holds for five minutes, once, and only for exactly these inputs. All steps are in the log.
 
 ## The upper limit
 
