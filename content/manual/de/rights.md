@@ -14,7 +14,7 @@ Hier legst du in einer Tabelle fest, wer was mit welchem Paket darf. Die Spalten
 | D       | Löschen   | ein Gerät entfernen                    |
 | X       | Ausführen | Licht schalten, neu starten            |
 
-Eine Zeile zeigt nur die Rechte, die ihre Werkzeuge brauchen. `C` heißt erlaubt, wobei der Assistent vor jeder Änderung fragt, `C!` erlaubt ohne Rückfrage, `C 1/2` teilweise erlaubt und `−C` nicht erlaubt.
+Eine Zeile zeigt nur die Rechte, die ihre Werkzeuge brauchen. `C` heißt erlaubt, wobei CustosHome dich vor jeder Änderung fragt, `C!` erlaubt ohne Rückfrage, `C 1/2` teilweise erlaubt und `−C` nicht erlaubt.
 
 ## Ein Klick gilt sofort
 
@@ -34,7 +34,9 @@ Die Spalte **Neue KI-Assistenten** ist die Vorlage für jeden künftigen Assiste
 
 ## Bestätigung vor dem Ändern {#bestaetigung}
 
-Ist eine Änderung mit Rückfrage erlaubt, gibt der erste Aufruf nur eine Vorschau zurück: was sich ändern würde. Der Assistent zeigt sie dir; erst wenn du zustimmst, ruft er das Werkzeug mit einem Bestätigungsschlüssel erneut auf. Der Schlüssel gilt fünf Minuten, nur einmal und nur für genau diese Angaben. Beide Schritte stehen im Protokoll.
+Ist eine Änderung mit Rückfrage erlaubt, wartet der Aufruf eines KI-Assistenten, bis du ihn selbst in CustosHome zulässt; eine Mitteilung sagt dir Bescheid. Mehr dazu unter [Rückfragen und Mitteilungen](../approvals/).
+
+Programme mit API-Schlüssel bekommen stattdessen zuerst eine Vorschau und einen Bestätigungsschlüssel. Er gilt fünf Minuten, nur einmal und nur für genau diese Angaben. Alle Schritte stehen im Protokoll.
 
 ## Die Obergrenze
 

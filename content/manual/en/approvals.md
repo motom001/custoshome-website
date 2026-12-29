@@ -1,0 +1,35 @@
+# Approvals and notifications
+
+What an AI assistant may change only after asking waits until you say yes yourself. The assistant cannot answer for you: it gets no code and only learns that CustosHome waits for you.
+
+## How it goes
+
+1. The assistant wants to change something. CustosHome holds the call and sends you a notification.
+2. You tap it and see what would happen and what exactly the assistant sends.
+3. **Allow** makes the change, **Deny** drops it.
+
+The same list is in the Workbench under **Approvals**. You have 10 minutes. If the assistant no longer waits by then, tell it that it can go on; your yes counts for 5 minutes and only for exactly this call.
+
+## Larger work
+
+With **Allow, and … without asking for 15 min** or 60 minutes this assistant may change this one system for that long without a question each time. You can end the release at any time. Before deleting you are still asked every time, also by tools whose package does not say what they do.
+
+## Notifications on an iPhone or iPad {#iphone}
+
+You need iOS 16.4 or newer. Apple allows notifications only for pages on the Home Screen.
+
+1. Open CustosHome in Safari and sign in.
+2. Choose **Share** and then **Add to Home Screen**.
+3. Open CustosHome from the new icon and sign in there again if you are asked to.
+4. Open **Workbench → Approvals** and tap **Switch on for this device**. Allow the notifications.
+5. **Send a test** shows whether they arrive.
+
+## Notifications on other devices
+
+Open **Approvals** in the browser and tap **Switch on for this device**. Each device is switched on by itself.
+
+## Answering away from home
+
+If the web interface opens from the local network only (set under **Users**), the notification still arrives away from home, but you can answer only through your VPN.
+
+> Notifications go encrypted through the push service of the browser maker, for example Apple or Google. It cannot read the text. CustosHome needs a way out to the internet for them.
