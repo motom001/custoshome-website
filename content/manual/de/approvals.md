@@ -16,7 +16,7 @@ Wiederholt der Assistent dieselbe Änderung oft, zum Beispiel beim Löschen viel
 
 Unter **Mehr erlauben** darf der Assistent 15 oder 60 Minuten lang ein ganzes System ändern, ohne jedes Mal zu fragen. Vor dem Löschen wirst du bei dieser Freigabe trotzdem jedes Mal gefragt, auch bei Werkzeugen, deren Paket nicht sagt, was sie tun.
 
-Was gerade ohne Rückfrage läuft, steht unter **Gerade ohne Rückfrage**. Dort beendest du es jederzeit. Solange ein Plan wartet oder läuft, gelten diese Freigaben nicht.
+Was gerade ohne Rückfrage läuft, steht unter **Gerade ohne Rückfrage**. Dort siehst du, wie viele Änderungen durchgelaufen sind; tippst du darauf, steht da, welche es waren. Beenden kannst du es jederzeit. Solange ein Plan wartet oder läuft, gelten diese Freigaben nicht.
 
 ## Pläne: viele Schritte, ein Ja
 
