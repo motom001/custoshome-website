@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "frame": "node scripts/frame-files.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "test": "vitest run",
     "format": "prettier --write .",

@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { MANUAL } from "../content/manual.mjs";
+import { frameFiles } from "./frame-files.mjs";
 import { LANGS, build, renderManual, slugify } from "./build.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -96,6 +97,15 @@ describe("the website", () => {
         expect(part(join(out, lang, "manual/rights/index.html"), tag)).toBe(
           part(join(out, lang, "index.html"), tag),
         );
+  });
+
+  it("hands the package catalogue a head and foot with every gap it fills in", () => {
+    const files = frameFiles();
+    for (const lang of LANGS) {
+      expect(files[`header.${lang}.html`]).toContain("{{ROOT}}frame/logo-wordmark.svg");
+      expect(files[`header.${lang}.html`]).toContain(lang === "de" ? "{{EN}}" : "{{DE}}");
+      expect(files[`footer.${lang}.html`]).toContain("{{EXTRA}}");
+    }
   });
 
   it("asks only for screenshots the screenshot script takes", () => {

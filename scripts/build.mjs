@@ -210,7 +210,7 @@ function homePage(lang, base) {
     catalogue: `${LINKS.catalogue}${lang === "de" ? "" : "en/"}`,
     source: LINKS.source,
   };
-  const table = shot("rights-table", lang);
+  const table = `${base}assets/images/rights-table-${lang}.png`;
   const shots = h.shots.items
     .map(([name, caption]) => {
       const found = shot(name, lang);
@@ -256,7 +256,7 @@ function homePage(lang, base) {
       <h3>${e(h.fine.rightsTitle)}</h3>
       <p class="narrow">${e(h.fine.rightsText)}</p>
       ${crudx(h.fine, e)}
-      ${table ? `<figure class="shot"><a href="${base}${table.src.slice(1)}"><img src="${base}${table.src.slice(1)}" alt="${e(h.fine.shot)}" loading="lazy"></a><figcaption>${e(h.fine.shot)}</figcaption></figure>` : ""}
+      <figure class="shot"><a href="${table}"><img src="${table}" alt="${e(h.fine.shot)}" loading="lazy"></a><figcaption>${e(h.fine.shot)}</figcaption></figure>
       <h3>${e(h.fine.tryTitle)}</h3>
       <p>${e(h.fine.tryText)}</p>
       ${rightsDemo(h.fine, e)}
