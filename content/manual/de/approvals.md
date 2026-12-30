@@ -20,11 +20,13 @@ Was gerade ohne Rückfrage läuft, steht unter **Gerade ohne Rückfrage**. Dort 
 
 ## Pläne: viele Schritte, ein Ja
 
-Für mehrere Änderungen kann der Assistent zuerst einen Plan mit allen Schritten einreichen. Bitte ihn darum, wenn er es nicht von selbst tut: „Reich mir zuerst einen Plan ein.“
+Für mehrere Änderungen soll der Assistent zuerst einen Plan mit allen Schritten einreichen. CustosHome sagt ihm das beim Verbinden und noch einmal, wenn er kurz nacheinander einzelne Änderungen schickt. Tut er es trotzdem nicht, bitte ihn: „Reich mir zuerst einen Plan ein.“ Eine einzelne Änderung bleibt eine einzelne Rückfrage.
 
 1. Du siehst einen Überblick und darunter jeden Schritt der Reihe nach.
 2. Mit **Zulassen** gibst du alle Schritte auf einmal frei, auch die, die etwas löschen. Danach laufen genau diese Schritte.
 3. Weicht der Assistent ab, hält CustosHome den Aufruf an und fragt dich: **Nicht im Plan**. Lehnst du ab, endet der ganze Plan.
+
+Steht an einem Schritt **Noch offen**, kennt der Assistent diese Angaben noch nicht, zum Beispiel die Antworten auf ein Formular, das erst später erscheint. Er setzt sie später ein, ohne dich noch einmal zu fragen. Was der Schritt tut, steht trotzdem fest, und Schritte, die löschen können, lassen nichts offen.
 
 Eine Abweichung kann harmlos sein. Sie kann aber auch bedeuten, dass ein gelesener Text, zum Beispiel ein Brief oder ein Log, dem Assistenten Anweisungen untergeschoben hat. Lass sie nur zu, wenn du sie dir erklären kannst.
 
