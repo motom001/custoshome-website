@@ -12,7 +12,11 @@ The same list is in the Workbench under **Approvals**. You have 10 minutes. If t
 
 ## Larger work
 
-With **Allow, and … without asking for 15 min** or 60 minutes this assistant may change this one system for that long without a question each time. You can end the release at any time. With such a release you are still asked before every deletion, also by tools whose package does not say what they do.
+When the assistant repeats the same change many times, for example deleting many entries, tap **Allow all of this kind for 15 min** on the request. Then only this one action with the same tool on the same system runs without asking, and only for this assistant. If you tap it on a request that deletes, it also deletes without asking for that long. Everything else still asks.
+
+Under **Allow more in …** the assistant may change a whole system for 15 or 60 minutes without a question each time. With such a release you are still asked before every deletion, also by tools whose package does not say what they do.
+
+What runs without asking stands under **Without asking for now**. There you can end it at any time. While a plan waits or runs, these releases do not hold.
 
 ## Plans: many steps, one yes
 
@@ -35,12 +39,12 @@ You need iOS 16.4 or newer. Apple allows notifications only for pages on the Hom
 1. Open CustosHome in Safari and sign in.
 2. Choose **Share** and then **Add to Home Screen**.
 3. Open CustosHome from the new icon and sign in there again if you are asked to.
-4. Open **Workbench → Approvals** and tap **Switch on for this device**. Allow the notifications.
+4. Open **Workbench → Approvals** and tap **Switch on** at **This device**. Allow the notifications.
 5. **Send a test** shows whether they arrive.
 
 ## Notifications on other devices
 
-Open **Approvals** in the browser and tap **Switch on for this device**. Each device is switched on by itself.
+Open **Approvals** in the browser and tap **Switch on** at **This device**. Each device is switched on by itself.
 
 ## Answering away from home
 
