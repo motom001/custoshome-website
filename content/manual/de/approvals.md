@@ -16,23 +16,23 @@ Wiederholt der Assistent dieselbe Änderung oft, zum Beispiel beim Löschen viel
 
 Unter **Mehr erlauben** darf der Assistent 15 oder 60 Minuten lang ein ganzes System ändern, ohne jedes Mal zu fragen. Vor dem Löschen wirst du bei dieser Freigabe trotzdem jedes Mal gefragt, auch bei Werkzeugen, deren Paket nicht sagt, was sie tun.
 
-Was gerade ohne Rückfrage läuft, steht unter **Gerade ohne Rückfrage**. Dort siehst du, wie viele Änderungen durchgelaufen sind; tippst du darauf, steht da, welche es waren. Beenden kannst du es jederzeit. Solange ein Plan wartet oder läuft, gelten diese Freigaben nicht.
+Was gerade ohne Rückfrage läuft, steht unter **Gerade ohne Rückfrage**. Dort siehst du, wie viele Änderungen durchgelaufen sind; tippst du darauf, steht da, welche es waren. Beenden kannst du es jederzeit. Solange ein Plan wartet oder läuft, bietet CustosHome keine neuen Freigaben an. Frühere gelten weiter, aber nie für etwas, das von einem Plan abweicht.
 
 ## Pläne: viele Schritte, ein Ja
 
-Für mehrere Änderungen soll der Assistent zuerst einen Plan mit allen Schritten einreichen. CustosHome sagt ihm das beim Verbinden und noch einmal, wenn er kurz nacheinander einzelne Änderungen schickt. Tut er es trotzdem nicht, bitte ihn: „Reich mir zuerst einen Plan ein.“ Eine einzelne Änderung bleibt eine einzelne Rückfrage.
+Für mehrere Änderungen soll der Assistent zuerst einen Plan einreichen. CustosHome sagt ihm das beim Verbinden und noch einmal, wenn er kurz nacheinander einzelne Änderungen schickt. Tut er es trotzdem nicht, bitte ihn: „Reich mir zuerst einen Plan ein.“ Eine einzelne Änderung bleibt eine einzelne Rückfrage.
 
-1. Du siehst einen Überblick und darunter jeden Schritt der Reihe nach.
-2. Mit **Zulassen** gibst du alle Schritte auf einmal frei, auch die, die etwas löschen. Danach laufen genau diese Schritte.
-3. Weicht der Assistent ab, hält CustosHome den Aufruf an und fragt dich: **Nicht im Plan**. Lehnst du ab, endet der ganze Plan.
+1. Du siehst, welche Aktionen der Assistent braucht und was er dort darf, zum Beispiel Bereiche ändern und löschen. Die geplanten Schritte klappst du bei Bedarf auf.
+2. Mit **Zulassen** erlaubst du diese Aktionen: in beliebiger Reihenfolge, so oft wie nötig und für jeden Eintrag, auch beim Löschen. Lesen in denselben Systemen gehört dazu, außer du hast es auf Rückfrage gestellt und der Plan nennt es nicht.
+3. Will der Assistent eine andere Aktion, etwa Lichter statt Bereiche, oder ein weiteres Recht, fragt dich CustosHome: **Nicht im Plan**. Lehnst du ab, endet der ganze Plan.
 
-Steht an einem Schritt **Noch offen**, kennt der Assistent diese Angaben noch nicht, zum Beispiel die Antworten auf ein Formular, das erst später erscheint. Er setzt sie später ein, ohne dich noch einmal zu fragen. Was der Schritt tut, steht trotzdem fest, und Schritte, die löschen können, lassen nichts offen.
+Steht an einem Schritt **Noch offen**, kennt der Assistent diese Angaben noch nicht, zum Beispiel die Antworten auf ein Formular, das erst später erscheint. Er setzt sie später ein, ohne dich noch einmal zu fragen. Welche Aktion es ist, steht trotzdem fest.
 
 Eine Abweichung kann harmlos sein. Sie kann aber auch bedeuten, dass ein gelesener Text, zum Beispiel ein Brief oder ein Log, dem Assistenten Anweisungen untergeschoben hat. Lass sie nur zu, wenn du sie dir erklären kannst.
 
-Ein laufender Plan steht unter **Rückfragen**, dort beendest du ihn mit **Jetzt beenden**. Von selbst endet er 15 Minuten nach dem letzten Schritt. Solange er läuft, fragt CustosHome auch bei Aufrufen aus einem anderen Chat über dieselbe Verbindung.
+Jeder Chat hat seinen eigenen Plan, mehrere können gleichzeitig laufen. Sie stehen unter **Rückfragen**, dort beendest du sie mit **Jetzt beenden**. Von selbst endet ein Plan 15 Minuten nach seinem letzten Aufruf.
 
-> Lies einen Plan, bevor du ihn zulässt, vor allem, was er löscht. Hat der Assistent schon vorher einen fremden Text gelesen, kann ein Angriff bereits im Plan stehen.
+> Lies einen Plan, bevor du ihn zulässt, vor allem, was er löscht. CustosHome erkennt nicht, ob der Assistent innerhalb einer erlaubten Aktion den richtigen Eintrag nimmt. Hat der Assistent schon vorher einen fremden Text gelesen, kann ein Angriff bereits im Plan stehen.
 
 ## Mitteilungen auf dem iPhone oder iPad {#iphone}
 
