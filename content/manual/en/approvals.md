@@ -12,7 +12,21 @@ The same list is in the Workbench under **Approvals**. You have 10 minutes. If t
 
 ## Larger work
 
-With **Allow, and … without asking for 15 min** or 60 minutes this assistant may change this one system for that long without a question each time. You can end the release at any time. Before deleting you are still asked every time, also by tools whose package does not say what they do.
+With **Allow, and … without asking for 15 min** or 60 minutes this assistant may change this one system for that long without a question each time. You can end the release at any time. With such a release you are still asked before every deletion, also by tools whose package does not say what they do.
+
+## Plans: many steps, one yes
+
+For several changes the assistant can first hand in a plan with every step. Ask it to if it does not do so by itself: "Hand in a plan first."
+
+1. You see an overview and below it every step in order.
+2. **Allow** releases all steps at once, also those that delete something. Then exactly these steps run.
+3. If the assistant departs from it, CustosHome holds the call and asks you: **Not in the plan**. If you deny it, the whole plan ends.
+
+A departure can be harmless. It can also mean that a text the assistant read, for example a letter or a log, slipped it instructions. Allow it only if you can explain it.
+
+A running plan stands under **Approvals**, where **End now** ends it. It ends by itself 15 minutes after the last step. While it runs, CustosHome also asks for calls from another chat over the same connection.
+
+> Read a plan before you allow it, above all what it deletes. If the assistant had already read a foreign text, an attack may be in the plan itself.
 
 ## Notifications on an iPhone or iPad {#iphone}
 
