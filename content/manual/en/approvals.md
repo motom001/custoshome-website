@@ -20,11 +20,13 @@ What runs without asking stands under **Without asking for now**. There you see 
 
 ## Plans: many steps, one yes
 
-For several changes the assistant can first hand in a plan with every step. Ask it to if it does not do so by itself: "Hand in a plan first."
+For several changes the assistant should first hand in a plan with every step. CustosHome tells it so when it connects, and again when it sends single changes shortly after each other. If it still does not, ask it: "Hand in a plan first." A single change stays a single request.
 
 1. You see an overview and below it every step in order.
 2. **Allow** releases all steps at once, also those that delete something. Then exactly these steps run.
 3. If the assistant departs from it, CustosHome holds the call and asks you: **Not in the plan**. If you deny it, the whole plan ends.
+
+Where a step says **Still open**, the assistant does not know those details yet, for example the answers to a form that only appears later. It fills them in later without asking you again. What the step does is fixed all the same, and steps that can delete leave nothing open.
 
 A departure can be harmless. It can also mean that a text the assistant read, for example a letter or a log, slipped it instructions. Allow it only if you can explain it.
 
