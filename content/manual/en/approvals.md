@@ -16,7 +16,7 @@ When the assistant repeats the same change many times, for example deleting many
 
 Under **Allow more in …** the assistant may change a whole system for 15 or 60 minutes without a question each time. With such a release you are still asked before every deletion, also by tools whose package does not say what they do.
 
-What runs without asking stands under **Without asking for now**. There you can end it at any time. While a plan waits or runs, these releases do not hold.
+What runs without asking stands under **Without asking for now**. There you see how many changes ran through; tap it to see which ones. You can end it at any time. While a plan waits or runs, these releases do not hold.
 
 ## Plans: many steps, one yes
 
