@@ -26,14 +26,12 @@ import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import { HOME, SYSTEMS } from "../content/home.mjs";
 import { MANUAL } from "../content/manual.mjs";
+import { LINKS, footer, header } from "./frame.mjs";
+import { portrait, stage } from "./stage.mjs";
+import { crudx, phone, planCard, rightsDemo, visual } from "./visuals.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const LANGS = ["de", "en"];
-export const LINKS = {
-  source: "https://github.com/motom001/custoshome",
-  catalogue: "https://motom001.github.io/custoshome-registry/",
-  website: "https://github.com/motom001/custoshome-website",
-};
 const T = {
   de: {
     lang: "Deutsch",
@@ -148,10 +146,15 @@ export function renderManual(md, lang, base, root = ROOT) {
   return { title, body, toc };
 }
 
-function page({ lang, base, title, description, body, here, cls = "" }) {
+function page({ lang, base, title, description, body, here, cls = "", script = "" }) {
   const t = T[lang];
-  const h = HOME[lang];
-  const other = LANGS.filter((l) => l !== lang);
+  const frame = {
+    lang,
+    site: base,
+    assets: `${base}assets/`,
+    current: here.startsWith("manual/") ? "manual" : "home",
+    languages: Object.fromEntries(LANGS.map((l) => [l, `${base}${l}/${here}`])),
+  };
   const alternates = LANGS.map(
     (l) => `\n  <link rel="alternate" hreflang="${l}" href="${base}${l}/${here}">`,
   ).join("");
@@ -164,98 +167,40 @@ function page({ lang, base, title, description, body, here, cls = "" }) {
   <meta name="description" content="${e(description)}">${alternates}
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${base}assets/style.css">
-  <meta name="theme-color" content="#163a5c">
+  <link rel="stylesheet" href="${base}assets/frame.css">
+  <meta name="theme-color" content="#163a5c">${script ? `\n  <script>document.documentElement.classList.add("js")</script>\n  <script type="module" src="${base}assets/${script}"></script>` : ""}
 </head>
 <body class="${cls}">
   <a class="skip" href="#main">${e(t.skip)}</a>
-  <header class="top">
-    <a class="brand" href="${base}${lang}/"><img class="light-only" src="${base}assets/logo-wordmark.svg" alt="CustosHome" width="180" height="40"><img class="dark-only" src="${base}assets/logo-wordmark-dark.svg" alt="CustosHome" width="180" height="40"></a>
-    <nav aria-label="${e(t.menu)}">
-      <a href="${base}${lang}/#features">${e(h.nav.features)}</a>
-      <a href="${base}${lang}/manual/">${e(h.nav.manual)}</a>
-      <a href="${LINKS.catalogue}${lang === "de" ? "" : "en/"}">${e(h.nav.packages)}</a>
-      <a href="${LINKS.source}">${e(h.nav.source)}</a>
-      ${other.map((l) => `<a class="lang" href="${base}${l}/${here}" hreflang="${l}" lang="${l}">${e(T[l].lang)}</a>`).join("")}
-    </nav>
-  </header>
+  ${header(frame)}
   <main id="main">
 ${body}
   </main>
-  <footer>
-    <p><img src="${base}assets/favicon.svg" alt="" width="20" height="20"> CustosHome · ${e(h.footer.licence)} · <a href="${LINKS.source}">GitHub</a> · <a href="${base}${lang}/manual/">${e(t.manual)}</a> · <a href="${LINKS.catalogue}${lang === "de" ? "" : "en/"}">${e(h.nav.packages)}</a></p>
-    <p class="quiet">${e(h.footer.madeWith)} Icons: <a href="${base}assets/icons/LICENSE">Lucide (ISC)</a>.</p>
-  </footer>
+  ${footer({ ...frame, extra: `Icons: <a href="${base}assets/icons/LICENSE">Lucide (ISC)</a>` })}
 </body>
 </html>
 `;
 }
 
-/** The star: systems of the home on the left, CustosHome in the middle, AI assistants on the right. */
-function star(lang) {
-  const s = HOME[lang].star;
-  // Each line names what the package really speaks: CustosHome is more than an MCP proxy (#4).
-  const de = lang === "de";
-  const left = [
-    ["container", "Docker", de ? "Docker-API (Socket)" : "Docker API (socket)"],
-    ["house", "Home Assistant", "REST + WebSocket"],
-    ["lightbulb", "Hue", "CLIP API v2"],
-    ["network", "Omada", "Open API (REST)"],
-    ["hard-drive", "NAS", de ? "HTTP-API (UGOS)" : "HTTP API (UGOS)"],
-    ["shield", "AdGuard", "HTTP API"],
-    ["tv", "TVHeadend", "HTTP API"],
-    ["router", "FRITZ!Box", "TR-064 (SOAP)"],
-    ["radio", "Zigbee2MQTT", "MQTT / WebSocket"],
-    ["box", "DomusVox", de ? "MCP, durchgereicht" : "MCP, passed through"],
-  ];
-  const right = [
-    ["sparkles", "Claude", "MCP"],
-    ["code", "Claude Code", "MCP"],
-    ["message-square", de ? "andere" : "others", "MCP"],
-    ["terminal", de ? "Skripte" : "Scripts", "REST API"],
-  ];
-  const W = 860;
-  const H = 480;
-  const hub = { x: W / 2, y: H / 2 };
-  const ly = (i, n) => 30 + (i * (H - 60)) / (n - 1);
-  const ry = (i, n) => 110 + (i * (H - 220)) / (n - 1);
-  const node = (x, y, ic, label, cls) =>
-    `<g class="node ${cls}" transform="translate(${x} ${y})"><rect x="-70" y="-17" width="140" height="34" rx="17"/><g transform="translate(-60 -9) scale(0.75)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon(
-      ic,
-    )
-      .replace(/<svg[^>]*>/, "")
-      .replace("</svg>", "")}</g><text x="-36" y="5">${e(label)}</text></g>`;
-  const lines = [
-    ...left.map(
-      (_, i) =>
-        `<path class="edge in" d="M ${130 + 70} ${ly(i, left.length)} C ${W / 2 - 120} ${ly(i, left.length)}, ${W / 2 - 150} ${hub.y}, ${hub.x - 90} ${hub.y}"/>`,
-    ),
-    ...right.map(
-      (_, i) =>
-        `<path class="edge out" d="M ${hub.x + 90} ${hub.y} C ${W / 2 + 150} ${hub.y}, ${W / 2 + 120} ${ry(i, right.length)}, ${W - 130 - 70} ${ry(i, right.length)}"/>`,
-    ),
-  ].join("");
-  // The protocol on each line, just beside its system or assistant.
-  const protocols = [
-    ...left.map(
-      ([, , p], i) =>
-        `<text class="protocol" x="${130 + 78}" y="${ly(i, left.length) - 7}">${e(p)}</text>`,
-    ),
-    ...right.map(
-      ([, , p], i) =>
-        `<text class="protocol end" x="${W - 130 - 78}" y="${ry(i, right.length) - 7}">${e(p)}</text>`,
-    ),
-  ].join("");
-  return `<figure class="star">
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="star-title">
-        <title id="star-title">${e(`${s.home} → ${s.hub} → ${s.assistants}`)}</title>
-        ${lines}
-        ${protocols}
-        ${left.map(([ic, l], i) => node(130, ly(i, left.length), ic, l, "system")).join("")}
-        ${right.map(([ic, l], i) => node(W - 130, ry(i, right.length), ic, l, "assistant")).join("")}
-        <g class="hub" transform="translate(${hub.x} ${hub.y})"><rect x="-90" y="-52" width="180" height="104" rx="22"/><image href="ASSETS/logo-mark-dark.svg" x="-18" y="-44" width="36" height="36"/><text y="14" class="hub-name">${e(s.hub)}</text><text y="34" class="hub-sub">${e(s.hubSub)}</text></g>
-      </svg>
-      <figcaption><span>${e(s.home)}</span><span>${e(s.assistants)}</span></figcaption>
-    </figure>`;
+/** Direct access, a simple proxy and CustosHome side by side; the mark is said in words too. */
+function compare({ methods, rows, marks, note, topic, explain, hint }, manual) {
+  const mark = { yes: "M5 12.5l4.5 4.5L19 7.5", no: "M7 7l10 10M17 7L7 17", some: "M6 12h12" };
+  const cell = ([state, text], i) =>
+    `<td class="${state}${i === 2 ? " ours" : ""}" data-l="${e(methods[i][0])}"><svg viewBox="0 0 24 24" role="img" aria-label="${e(marks[state])}"><circle cx="12" cy="12" r="12"/><path d="${mark[state]}"/></svg><span>${e(text)}</span></td>`;
+  return `<p class="quiet hint">${e(hint)}</p>
+      <table class="compare">
+        <thead><tr><th scope="col">${e(topic)}</th>${methods.map(([name, text], i) => `<th scope="col"${i === 2 ? ' class="ours"' : ""}>${e(name)}<small>${e(text)}</small></th>`).join("")}</tr></thead>
+        <tbody>${rows
+          .map(([name, ...rest], i) => {
+            const about = rest.pop();
+            const link = about.page
+              ? ` <a href="${manual}${about.page}/">${e(about.link)} →</a>`
+              : "";
+            return `<tr class="row"><th scope="row">${e(name)}<button type="button" aria-expanded="false" aria-controls="why-${i}">${e(explain)}</button></th>${rest.map(cell).join("")}</tr><tr class="why" id="why-${i}"><td colspan="4"><div>${about.text}${link}</div></td></tr>`;
+          })
+          .join("")}</tbody>
+      </table>
+      <p class="quiet small">${e(note)}</p>`;
 }
 
 function homePage(lang, base) {
@@ -265,6 +210,7 @@ function homePage(lang, base) {
     catalogue: `${LINKS.catalogue}${lang === "de" ? "" : "en/"}`,
     source: LINKS.source,
   };
+  const table = `${base}assets/images/rights-table-${lang}.png`;
   const shots = h.shots.items
     .map(([name, caption]) => {
       const found = shot(name, lang);
@@ -275,31 +221,73 @@ function homePage(lang, base) {
     .join("");
   const body = `    <section class="hero">
       <div class="hero-text">
-        <p class="kicker">${e(h.hero.kicker)}</p>
-        <h1>${e(h.hero.title)}</h1>
-        <p class="lead">${e(h.hero.lead)}</p>
-        <p class="buttons"><a class="button primary" href="${links.manual}install/">${e(h.hero.start)}</a> <a class="button" href="${links.catalogue}">${e(h.hero.packages)}</a></p>
+        <div>
+          <p class="kicker">${e(h.hero.kicker)}</p>
+          <h1>${e(h.hero.title)}</h1>
+        </div>
+        <div>
+          <p class="lead">${e(h.hero.lead)}</p>
+          <p class="buttons"><a class="button primary" href="${links.manual}install/">${e(h.hero.start)}</a> <a class="button" href="${links.catalogue}">${e(h.hero.packages)}</a></p>
+        </div>
       </div>
-      <img class="hero-mark" src="${base}assets/app-icon.svg" alt="" width="200" height="200">
+      ${stage(lang, h.stage, { icon, e })}
     </section>
-    <section class="band">
+    <section class="name">
+      ${portrait}
+      <div>
+        <h2>${e(h.name.title)}</h2>
+        <dl><div><dt lang="la">custos</dt><dd>${e(h.name.custos)}</dd></div><div><dt lang="en">home</dt><dd>${e(h.name.home)}</dd></div></dl>
+        <p class="lead">${h.name.quote}</p>
+      </div>
+    </section>
+    <section class="plan band">
+      <div>
+        <h2>${e(h.plan.title)}</h2>
+        <p class="lead">${e(h.plan.text)}</p>
+        <h3>${e(h.plan.whyTitle)}</h3>
+        <p>${e(h.plan.why)}</p>
+        <p class="quiet small">${e(h.plan.caution)} <a href="${links.manual}approvals/">${e(h.plan.link)} →</a></p>
+      </div>
+      ${planCard(h.plan, e)}
+    </section>
+    <section class="fine">
+      <h2>${e(h.fine.title)}</h2>
+      <p class="lead narrow">${e(h.fine.text)}</p>
+      <h3>${e(h.fine.rightsTitle)}</h3>
+      <p class="narrow">${e(h.fine.rightsText)}</p>
+      ${crudx(h.fine, e)}
+      <figure class="shot"><a href="${table}"><img src="${table}" alt="${e(h.fine.shot)}" loading="lazy"></a><figcaption>${e(h.fine.shot)}</figcaption></figure>
+      <h3>${e(h.fine.tryTitle)}</h3>
+      <p>${e(h.fine.tryText)}</p>
+      ${rightsDemo(h.fine, e)}
+      <p class="quiet small narrow">${e(h.fine.note)} <a href="${links.manual}rights/">${e(h.fine.link)} →</a></p>
+    </section>
+    <section class="gather">
       <h2>${e(h.star.title)}</h2>
       <p class="lead narrow">${e(h.star.text)}</p>
-      ${star(lang).replace("ASSETS/", `${base}assets/`)}
     </section>
     <section>
       <h2>${e(h.more.title)}</h2>
       <p class="lead narrow">${e(h.more.text)}</p>
-      <ul class="points">${h.more.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      ${compare(h.more, links.manual)}
     </section>
     <section id="features">
       <h2>${e(h.features.title)}</h2>
       <div class="cards">${h.features.items
         .map(
-          ([ic, title, text]) =>
-            `<div class="card"><span class="icon">${icon(ic)}</span><h3>${e(title)}</h3><p>${e(text)}</p></div>`,
+          ([picture, title, text]) =>
+            `<div class="card">${visual(picture)}<h3>${e(title)}</h3><p>${e(text)}</p></div>`,
         )
         .join("")}</div>
+    </section>
+    <section class="phone band">
+      ${phone(h.phone)}
+      <div>
+        <h2>${e(h.phone.title)}</h2>
+        <p class="lead">${e(h.phone.text)}</p>
+        <ol class="steps">${h.phone.steps.map((x) => `<li>${x}</li>`).join("")}</ol>
+        <p class="quiet small">${e(h.phone.note)} <a href="${links.manual}approvals/">${e(h.phone.link)} →</a></p>
+      </div>
     </section>${
       shots
         ? `
@@ -321,6 +309,7 @@ function homePage(lang, base) {
     </section>
     <section class="band">
       <h2>${e(h.install.title)}</h2>
+      <pre class="terminal" aria-hidden="true"><span class="typed">$ docker compose up -d</span>\n<span class="reply">Setup code for CustosHome:  ABCD-1234</span></pre>
       <ol class="steps">${h.install.steps.map((s) => `<li>${fill(s, links)}</li>`).join("")}</ol>
       <p><a class="button primary" href="${links.manual}install/">${e(h.install.more)}</a></p>
     </section>`;
@@ -332,6 +321,7 @@ function homePage(lang, base) {
     body,
     here: "",
     cls: "home",
+    script: "home.js",
   });
 }
 
