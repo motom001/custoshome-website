@@ -12,7 +12,21 @@ Dieselbe Liste steht in der Werkbank unter **Rückfragen**. Du hast 10 Minuten Z
 
 ## Größere Arbeiten
 
-Mit **Zulassen und … 15 Min. ohne Rückfrage** oder 60 Minuten darf dieser Assistent dieses eine System so lange ändern, ohne jedes Mal zu fragen. Du kannst die Freigabe jederzeit beenden. Vor dem Löschen wirst du trotzdem jedes Mal gefragt, auch bei Werkzeugen, deren Paket nicht sagt, was sie tun.
+Mit **Zulassen und … 15 Min. ohne Rückfrage** oder 60 Minuten darf dieser Assistent dieses eine System so lange ändern, ohne jedes Mal zu fragen. Du kannst die Freigabe jederzeit beenden. Vor dem Löschen wirst du bei dieser Freigabe trotzdem jedes Mal gefragt, auch bei Werkzeugen, deren Paket nicht sagt, was sie tun.
+
+## Pläne: viele Schritte, ein Ja
+
+Für mehrere Änderungen kann der Assistent zuerst einen Plan mit allen Schritten einreichen. Bitte ihn darum, wenn er es nicht von selbst tut: „Reich mir zuerst einen Plan ein.“
+
+1. Du siehst einen Überblick und darunter jeden Schritt der Reihe nach.
+2. Mit **Zulassen** gibst du alle Schritte auf einmal frei, auch die, die etwas löschen. Danach laufen genau diese Schritte.
+3. Weicht der Assistent ab, hält CustosHome den Aufruf an und fragt dich: **Nicht im Plan**. Lehnst du ab, endet der ganze Plan.
+
+Eine Abweichung kann harmlos sein. Sie kann aber auch bedeuten, dass ein gelesener Text, zum Beispiel ein Brief oder ein Log, dem Assistenten Anweisungen untergeschoben hat. Lass sie nur zu, wenn du sie dir erklären kannst.
+
+Ein laufender Plan steht unter **Rückfragen**, dort beendest du ihn mit **Jetzt beenden**. Von selbst endet er 15 Minuten nach dem letzten Schritt. Solange er läuft, fragt CustosHome auch bei Aufrufen aus einem anderen Chat über dieselbe Verbindung.
+
+> Lies einen Plan, bevor du ihn zulässt, vor allem, was er löscht. Hat der Assistent schon vorher einen fremden Text gelesen, kann ein Angriff bereits im Plan stehen.
 
 ## Mitteilungen auf dem iPhone oder iPad {#iphone}
 
