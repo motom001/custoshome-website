@@ -68,6 +68,36 @@ describe("the website", () => {
     expect(broken).toEqual([]);
   });
 
+  it("shows the watchman in every language and loads nothing from another server", () => {
+    for (const lang of LANGS) {
+      const html = readFileSync(join(out, lang, "index.html"), "utf8");
+      const { scenes } = JSON.parse(/data-scenes>(.*?)<\/script>/s.exec(html)[1]);
+      expect(scenes).toHaveLength(4);
+      for (const id of scenes.flatMap((x) => x.systems ?? []))
+        expect(html, id).toContain(`data-edge="${id}"`);
+      expect(html).not.toMatch(/<(?:script|img|iframe)[^>]+src="https?:/);
+      expect(html).not.toMatch(/<link rel="stylesheet" href="https?:/);
+      expect(readFileSync(join(out, lang, "manual", "index.html"), "utf8")).not.toContain(
+        "home.js",
+      );
+    }
+    expect(readFileSync(join(out, "assets/style.css"), "utf8")).not.toMatch(/url\("?https?:/);
+  });
+
+  it("has the same foot and the same links in the head on every page of a language", () => {
+    const part = (file, tag) =>
+      new RegExp(`<${tag} class="ch-.*?</${tag}>`, "s")
+        .exec(readFileSync(file, "utf8"))[0]
+        .replace(/ aria-current="true"/g, "")
+        .replace(/<div class="ch-lang".*?<\/div>/s, "")
+        .replace(/"(\.\.\/)+/g, '"/');
+    for (const lang of LANGS)
+      for (const tag of ["header", "footer"])
+        expect(part(join(out, lang, "manual/rights/index.html"), tag)).toBe(
+          part(join(out, lang, "index.html"), tag),
+        );
+  });
+
   it("asks only for screenshots the screenshot script takes", () => {
     const script = readFileSync(join(ROOT, "scripts/screenshots.mjs"), "utf8");
     const taken = new Set(

@@ -25,6 +25,8 @@ npm run check          # Format, Tests, Bauen
 - Texte der Startseite: `content/home.mjs`. Handbuch: `content/manual/<lang>/*.md`, Reihenfolge und Titel in `content/manual.mjs`.
 - Die Pfade des Handbuchs sind die, auf die CustosHome mit seinen **?**-Symbolen verlinkt (`/{lang}/manual/<slug>/`); nicht umbenennen.
 - Ein Bildschirmfoto in einer Handbuchseite: `![Bildunterschrift](shot:name)`, aufgenommen von `scripts/screenshots.mjs`.
+- Der Wächter und die Bühne: `scripts/stage.mjs`, seine Fragen in `content/home.mjs`, die Bewegung in `assets/home.js` und `assets/style.css`. Wer weniger Bewegung eingestellt hat, sieht ein stehendes Bild; das Handbuch bewegt sich nicht.
+- Schrift der Überschriften: [Outfit](https://github.com/Outfitio/Outfit-Fonts) (OFL 1.1), in `assets/fonts/`.
 - Symbole: [Lucide](https://lucide.dev) (ISC), in `assets/icons/`.
 
 ## Regeln

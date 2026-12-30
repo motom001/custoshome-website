@@ -25,6 +25,8 @@ npm run check          # format, tests, build
 - Start page texts: `content/home.mjs`. Manual: `content/manual/<lang>/*.md`, order and titles in `content/manual.mjs`.
 - The slugs of the manual are the ones CustosHome links from its **?** icons (`/{lang}/manual/<slug>/`); do not rename them.
 - A screenshot in a manual page: `![Caption](shot:name)`, taken by `scripts/screenshots.mjs`.
+- The watchman and the stage: `scripts/stage.mjs`, its questions in `content/home.mjs`, the movement in `assets/home.js` and `assets/style.css`. It stands still for people who reduce motion; the manual has none.
+- Heading font: [Outfit](https://github.com/Outfitio/Outfit-Fonts) (OFL 1.1), in `assets/fonts/`.
 - Icons: [Lucide](https://lucide.dev) (ISC), in `assets/icons/`.
 
 ## Rules
