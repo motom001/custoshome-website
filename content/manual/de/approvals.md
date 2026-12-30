@@ -12,7 +12,11 @@ Dieselbe Liste steht in der Werkbank unter **Rückfragen**. Du hast 10 Minuten Z
 
 ## Größere Arbeiten
 
-Mit **Zulassen und … 15 Min. ohne Rückfrage** oder 60 Minuten darf dieser Assistent dieses eine System so lange ändern, ohne jedes Mal zu fragen. Du kannst die Freigabe jederzeit beenden. Vor dem Löschen wirst du bei dieser Freigabe trotzdem jedes Mal gefragt, auch bei Werkzeugen, deren Paket nicht sagt, was sie tun.
+Wiederholt der Assistent dieselbe Änderung oft, zum Beispiel beim Löschen vieler Einträge, tippe an der Anfrage auf **15 Min. alles dieser Art zulassen**. Dann läuft nur diese eine Aktion mit demselben Werkzeug im selben System ohne Rückfrage, und nur für diesen Assistenten. Tippst du es bei einer Anfrage an, die löscht, wird so lange auch ohne Rückfrage gelöscht. Alles andere fragt weiter.
+
+Unter **Mehr erlauben** darf der Assistent 15 oder 60 Minuten lang ein ganzes System ändern, ohne jedes Mal zu fragen. Vor dem Löschen wirst du bei dieser Freigabe trotzdem jedes Mal gefragt, auch bei Werkzeugen, deren Paket nicht sagt, was sie tun.
+
+Was gerade ohne Rückfrage läuft, steht unter **Gerade ohne Rückfrage**. Dort beendest du es jederzeit. Solange ein Plan wartet oder läuft, gelten diese Freigaben nicht.
 
 ## Pläne: viele Schritte, ein Ja
 
@@ -35,12 +39,12 @@ Du brauchst iOS 16.4 oder neuer. Apple erlaubt Mitteilungen nur für Seiten auf 
 1. Öffne CustosHome in Safari und melde dich an.
 2. Wähle **Teilen** und dann **Zum Home-Bildschirm**.
 3. Öffne CustosHome über das neue Symbol und melde dich dort noch einmal an, wenn du gefragt wirst.
-4. Öffne **Werkbank → Rückfragen** und tippe auf **Auf diesem Gerät einschalten**. Erlaube die Mitteilungen.
+4. Öffne **Werkbank → Rückfragen** und tippe bei **Dieses Gerät** auf **Einschalten**. Erlaube die Mitteilungen.
 5. **Test schicken** zeigt, ob sie ankommen.
 
 ## Mitteilungen auf anderen Geräten
 
-Öffne **Rückfragen** im Browser und tippe auf **Auf diesem Gerät einschalten**. Jedes Gerät schaltest du einzeln ein.
+Öffne **Rückfragen** im Browser und tippe bei **Dieses Gerät** auf **Einschalten**. Jedes Gerät schaltest du einzeln ein.
 
 ## Unterwegs antworten
 
