@@ -76,6 +76,6 @@ Du brauchst iOS 16.4 oder neuer. Apple erlaubt Mitteilungen nur für Seiten auf 
 
 ## Unterwegs antworten
 
-Ist die Weboberfläche nur im lokalen Netz erreichbar (einstellbar unter **Benutzer**), kommt die Mitteilung auch unterwegs an, antworten kannst du dann aber nur über dein VPN.
+Lässt dein Reverse-Proxy die Weboberfläche nicht von außen erreichen, kommt die Mitteilung auch unterwegs an, antworten kannst du dann aber nur über dein VPN.
 
 > Mitteilungen laufen verschlüsselt über den Push-Dienst des Browser-Herstellers, zum Beispiel Apple oder Google. Er kann den Text nicht lesen. CustosHome braucht dafür einen Weg ins Internet.
