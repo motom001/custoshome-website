@@ -8,7 +8,7 @@ What an AI assistant may change only after asking waits until you say yes yourse
 2. You tap it and see who asks, from which chat, what for, and which rights it needs. The letters are the ones from [Rights](../rights/): C create, R read, U change, D delete, X run. **Details** shows what exactly the assistant sends.
 3. **Allow** makes the change, **Deny** drops it.
 
-When several requests wait, the page says "Request 1 of 3" and the arrows lead to the others. The same list is in the Workbench under **Approvals**. You have 10 minutes. If the assistant no longer waits by then, tell it that it can go on; your yes counts for 5 minutes and only for exactly this call.
+In the Workbench, **Approvals** stands right below the overview: the list in the middle, the chosen request beside it. On a phone you see the list first, then one request after the other; it says "Request 1 of 3", and the arrows lead to the others. You have 10 minutes. If the assistant no longer waits by then, tell it that it can go on; your yes counts for 5 minutes and only for exactly this call.
 
 The chat, the reason and the purpose of a plan are the assistant's own words. CustosHome cannot check them.
 
@@ -22,16 +22,27 @@ Each request says what happened in the same chat within the last 24 hours. Tap i
 
 It is only a hint. CustosHome goes by the chat name the assistant gives, and another chat could give the same one.
 
+## The list
+
+What waits for you always stands first, whatever filter you choose. Below it comes what runs without asking for now, and then, by day, what is done. The filters:
+
+- **Running:** plans and releases that still hold.
+- **Allowed** and **Denied:** your answers.
+- **Failed:** you allowed it, but it did not work, or part of it did not.
+- **Ran out:** nobody answered in time.
+
+You can also filter by chat, or search for a word.
+
 ## What happened to a request
 
-**Done** lists what you allowed or denied, when and on which device, and what ran out. If a notification leads to a request that is gone, for example because you answered it on the computer, it opens there. For a plan you also see what the assistant did; what was allowed but not among the planned steps is marked. Requests stay for three days.
+Open a request that is done to see when and on which device you answered, and what the assistant did with it. If a notification leads to a request that is gone, for example because you answered it on the computer, it opens the same way. What a plan allowed but did not name among its steps is marked. Requests stay for three days.
 
 ## After a no: stop more
 
 When you deny a request, it is denied at once. Then the page asks whether that is enough:
 
 - **Only this request:** the assistant may go on asking.
-- **Lock the access:** this assistant stops with all your chats. Its plans, releases and waiting requests end. It stays connected: **Unlock** on the same page lets it go on.
+- **Lock the access:** this assistant stops with all your chats. Its plans, releases and waiting requests end. It stays connected: **Unlock** at the top of the list lets it go on.
 - **Switch on maintenance mode** (admins only): no AI assistant and no API key gets through, and everyone else is signed out. It stays on until you choose **End maintenance**, also after a restart. The systems of your home go on as usual.
 
 What has already run stays as it is, and a call that is already running still finishes.
@@ -42,7 +53,7 @@ When the assistant repeats the same change many times, for example deleting many
 
 There, under **Allow more in …**, the assistant may change a whole system for 15 or 60 minutes without a question each time. With such a release you are still asked before every deletion, also by tools whose package does not say what they do.
 
-What runs without asking stands under **Without asking for now**. There you see how many changes ran through; tap it to see which ones. You can end it at any time. While a plan waits or runs, CustosHome offers no new ones. Earlier ones go on, but never for what departs from a plan.
+What runs without asking stands in the list under **Without asking for now**. Open it to see which changes ran through. You can end it at any time. While a plan waits or runs, CustosHome offers no new ones. Earlier ones go on, but never for what departs from a plan.
 
 ## Plans: many steps, one yes
 
@@ -67,12 +78,12 @@ You need iOS 16.4 or newer. Apple allows notifications only for pages on the Hom
 1. Open CustosHome in Safari and sign in.
 2. Choose **Share** and then **Add to Home Screen**.
 3. Open CustosHome from the new icon and sign in there again if you are asked to.
-4. Open **Workbench → Approvals** and tap **Switch on** at **This device**. Allow the notifications.
+4. Tap your name at the top right, open **My account → Notifications** and tap **Switch on** at **This device**. Allow the notifications.
 5. **Send a test** shows whether they arrive.
 
 ## Notifications on other devices
 
-Open **Approvals** in the browser and tap **Switch on** at **This device**. Each device is switched on by itself.
+Open **My account → Notifications** in the browser and tap **Switch on** at **This device**. Each device is switched on by itself.
 
 ## Answering away from home
 

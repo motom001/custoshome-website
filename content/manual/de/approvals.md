@@ -8,7 +8,7 @@ Was ein KI-Assistent nur mit Rückfrage ändern darf, wartet, bis du selbst Ja s
 2. Du tippst darauf und siehst, wer aus welchem Chat fragt, worum es geht und welche Rechte er dafür braucht. Die Buchstaben sind dieselben wie unter [Berechtigungen](../rights/): C Anlegen, R Lesen, U Ändern, D Löschen, X Ausführen. Unter **Details** steht, was der Assistent genau schickt.
 3. **Zulassen** führt die Änderung aus, **Ablehnen** verwirft sie.
 
-Warten mehrere, steht oben „Anfrage 1 von 3“, und die Pfeile führen zu den anderen. Dieselbe Liste steht in der Werkbank unter **Rückfragen**. Du hast 10 Minuten Zeit. Wartet der Assistent inzwischen nicht mehr, sag ihm kurz, dass es weitergehen kann; dein Ja gilt 5 Minuten und nur für genau diesen Aufruf.
+In der Werkbank steht **Rückfragen** direkt unter der Übersicht: in der Mitte die Liste, daneben die gewählte Anfrage. Am Smartphone siehst du zuerst die Liste, dann eine Anfrage nach der anderen; „Anfrage 1 von 3“ steht oben, und die Pfeile führen zu den anderen. Du hast 10 Minuten Zeit. Wartet der Assistent inzwischen nicht mehr, sag ihm kurz, dass es weitergehen kann; dein Ja gilt 5 Minuten und nur für genau diesen Aufruf.
 
 Den Chat, den Grund und den Zweck eines Plans gibt der Assistent selbst an. CustosHome kann das nicht prüfen.
 
@@ -22,16 +22,27 @@ Jede Anfrage sagt, was im selben Chat in den letzten 24 Stunden war. Tippst du d
 
 Das ist nur ein Hinweis. CustosHome geht nach dem Chatnamen, den der Assistent nennt, und ein anderer Chat könnte denselben nennen.
 
+## Die Liste
+
+Was auf dich wartet, steht immer ganz oben, egal welchen Filter du wählst. Darunter folgt, was gerade ohne Rückfrage läuft, und dann nach Tagen, was erledigt ist. So filterst du:
+
+- **Läuft:** Pläne und Freigaben, die noch gelten.
+- **Zugelassen** und **Abgelehnt:** deine Antworten.
+- **Fehlgeschlagen:** Du hast es zugelassen, aber es hat nicht geklappt, oder etwas davon nicht.
+- **Abgelaufen:** Niemand hat rechtzeitig geantwortet.
+
+Zusätzlich filterst du nach Chat oder suchst nach einem Wort.
+
 ## Was aus einer Anfrage wurde
 
-Unter **Erledigt** steht, was du zugelassen oder abgelehnt hast, wann und über welches Gerät, und was abgelaufen ist. Führt eine Mitteilung zu einer Anfrage, die schon weg ist, etwa weil du am Computer geantwortet hast, öffnet sie sich dort. Bei einem Plan siehst du auch, was der Assistent getan hat; was erlaubt war, aber nicht in den geplanten Schritten stand, ist markiert. Anfragen bleiben drei Tage stehen.
+Öffnest du eine erledigte Anfrage, siehst du, wann und über welches Gerät du geantwortet hast und was der Assistent damit getan hat. Führt eine Mitteilung zu einer Anfrage, die schon weg ist, etwa weil du am Computer geantwortet hast, öffnet sie sich genauso. Was in einem Plan erlaubt war, aber nicht in den geplanten Schritten stand, ist markiert. Anfragen bleiben drei Tage stehen.
 
 ## Nach dem Nein: mehr stoppen
 
 Lehnst du eine Anfrage ab, ist sie sofort abgelehnt. Danach fragt die Seite, ob das reicht:
 
 - **Nur diese Anfrage:** Der Assistent darf weiter fragen.
-- **Zugang sperren:** Dieser Assistent steht mit allen deinen Chats still. Seine Pläne, Freigaben und wartenden Anfragen enden. Verbunden bleibt er: Mit **Wieder freigeben** auf derselben Seite geht es weiter.
+- **Zugang sperren:** Dieser Assistent steht mit allen deinen Chats still. Seine Pläne, Freigaben und wartenden Anfragen enden. Verbunden bleibt er: Mit **Wieder freigeben** oben in der Liste geht es weiter.
 - **Wartungsmodus einschalten** (nur für Admins): Kein KI-Assistent und kein API-Schlüssel kommt mehr durch, und alle anderen Personen werden abgemeldet. Er bleibt an, bis du **Wartung beenden** wählst, auch nach einem Neustart. Die Systeme in deinem Zuhause laufen normal weiter.
 
 Was schon ausgeführt wurde, bleibt bestehen, und ein Aufruf, der gerade läuft, wird noch fertig.
@@ -42,7 +53,7 @@ Wiederholt der Assistent dieselbe Änderung oft, zum Beispiel beim Löschen viel
 
 Ebenfalls dort, unter **Mehr erlauben**, darf der Assistent 15 oder 60 Minuten lang ein ganzes System ändern, ohne jedes Mal zu fragen. Vor dem Löschen wirst du bei dieser Freigabe trotzdem jedes Mal gefragt, auch bei Werkzeugen, deren Paket nicht sagt, was sie tun.
 
-Was gerade ohne Rückfrage läuft, steht unter **Gerade ohne Rückfrage**. Dort siehst du, wie viele Änderungen durchgelaufen sind; tippst du darauf, steht da, welche es waren. Beenden kannst du es jederzeit. Solange ein Plan wartet oder läuft, bietet CustosHome keine neuen Freigaben an. Frühere gelten weiter, aber nie für etwas, das von einem Plan abweicht.
+Was gerade ohne Rückfrage läuft, steht in der Liste unter **Gerade ohne Rückfrage**. Öffne es, um zu sehen, welche Änderungen durchgelaufen sind. Beenden kannst du es jederzeit. Solange ein Plan wartet oder läuft, bietet CustosHome keine neuen Freigaben an. Frühere gelten weiter, aber nie für etwas, das von einem Plan abweicht.
 
 ## Pläne: viele Schritte, ein Ja
 
@@ -67,12 +78,12 @@ Du brauchst iOS 16.4 oder neuer. Apple erlaubt Mitteilungen nur für Seiten auf 
 1. Öffne CustosHome in Safari und melde dich an.
 2. Wähle **Teilen** und dann **Zum Home-Bildschirm**.
 3. Öffne CustosHome über das neue Symbol und melde dich dort noch einmal an, wenn du gefragt wirst.
-4. Öffne **Werkbank → Rückfragen** und tippe bei **Dieses Gerät** auf **Einschalten**. Erlaube die Mitteilungen.
+4. Tippe oben rechts auf deinen Namen, öffne **Mein Konto → Mitteilungen** und tippe bei **Dieses Gerät** auf **Einschalten**. Erlaube die Mitteilungen.
 5. **Test schicken** zeigt, ob sie ankommen.
 
 ## Mitteilungen auf anderen Geräten
 
-Öffne **Rückfragen** im Browser und tippe bei **Dieses Gerät** auf **Einschalten**. Jedes Gerät schaltest du einzeln ein.
+Öffne im Browser **Mein Konto → Mitteilungen** und tippe bei **Dieses Gerät** auf **Einschalten**. Jedes Gerät schaltest du einzeln ein.
 
 ## Unterwegs antworten
 
