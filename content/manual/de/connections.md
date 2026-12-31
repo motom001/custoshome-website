@@ -14,6 +14,12 @@ Schneller geht es über [Gefunden](../overview/#gefunden): Was CustosHome im Hei
 
 ![Eine neue Verbindung](shot:connection)
 
+## Eine Verbindung vorübergehend deaktivieren
+
+Soll ein Gerät eine Weile in Ruhe gelassen werden, öffne seine Verbindung und wähle oben neben dem Zustand **Deaktivieren**. In der Liste steht sie dann grau als „deaktiviert“. Kein Assistent sieht ihre Werkzeuge, und CustosHome fragt das Gerät nicht mehr. Adresse, Zugangsdaten, Berechtigungen und Verlauf bleiben. **Wieder aktivieren** an derselben Stelle holt sie zurück.
+
+Steht dort „abgeschaltet“ in Rot, warst das nicht du: Das Gerät hat die Zugangsdaten zu oft abgelehnt, und CustosHome hat selbst aufgehört zu fragen. Prüfe die Zugangsdaten und wähle **Wieder einschalten**.
+
 ## Zugangsdaten
 
 Tokens und Passwörter werden mit dem Schlüssel deines Servers versiegelt gespeichert. Sie erreichen nie den KI-Assistenten und stehen nie im Log. Lege für CustosHome am besten einen eigenen Benutzer mit nur den Rechten an, die der Assistent braucht – in Home Assistant etwa einen eigenen Benutzer mit einem langlebigen Zugriffstoken.

@@ -14,6 +14,12 @@ It is quicker from [Found](../overview/#found): what CustosHome has recognised i
 
 ![A new connection](shot:connection)
 
+## Disable a connection for a while
+
+To leave a device alone for a while, open its connection and choose **Disable** at the top, beside its state. The list then shows it in grey as "disabled". No assistant sees its tools, and CustosHome no longer asks the device. Address, credentials, rights and history stay. **Enable again** in the same place brings it back.
+
+If it says "switched off" in red, that was not you: the device refused the credentials too often, and CustosHome stopped asking by itself. Check the credentials and choose **Switch on again**.
+
 ## Credentials
 
 Tokens and passwords are stored sealed with your server's key. They never reach the AI assistant and never appear in the log. Best create a user of its own for CustosHome with only the rights the assistant needs – in Home Assistant, for example, a separate user with a long-lived access token.

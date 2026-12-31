@@ -87,6 +87,6 @@ Open **My account → Notifications** in the browser and tap **Switch on** at **
 
 ## Answering away from home
 
-If the web interface opens from the local network only (set under **Users**), the notification still arrives away from home, but you can answer only through your VPN.
+If your reverse proxy keeps the web interface closed from outside, the notification still arrives away from home, but you can answer only through your VPN.
 
 > Notifications go encrypted through the push service of the browser maker, for example Apple or Google. It cannot read the text. CustosHome needs a way out to the internet for them.
