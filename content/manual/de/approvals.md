@@ -24,7 +24,7 @@ Das ist nur ein Hinweis. CustosHome geht nach dem Chatnamen, den der Assistent n
 
 ## Die Liste
 
-Was auf dich wartet, steht immer ganz oben, egal welchen Filter du wählst. Darunter folgt, was gerade ohne Rückfrage läuft, und dann nach Tagen, was erledigt ist. So filterst du:
+Die Liste beginnt immer mit dem Filter **Offen**: Du siehst nur, was auf dich wartet. Das bleibt ganz oben, egal welchen Filter du wählst. Unter **Alle** folgt darunter, was gerade ohne Rückfrage läuft, und dann nach Tagen, was erledigt ist. So filterst du weiter:
 
 - **Läuft:** Pläne und Freigaben, die noch gelten.
 - **Zugelassen** und **Abgelehnt:** deine Antworten.

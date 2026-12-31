@@ -24,7 +24,7 @@ It is only a hint. CustosHome goes by the chat name the assistant gives, and ano
 
 ## The list
 
-What waits for you always stands first, whatever filter you choose. Below it comes what runs without asking for now, and then, by day, what is done. The filters:
+The list always starts with the filter **Open**: you see only what waits for you. That stays first, whatever filter you choose. With **All**, below it comes what runs without asking for now, and then, by day, what is done. The other filters:
 
 - **Running:** plans and releases that still hold.
 - **Allowed** and **Denied:** your answers.
