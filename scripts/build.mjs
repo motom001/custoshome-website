@@ -146,13 +146,13 @@ export function renderManual(md, lang, base, root = ROOT) {
   return { title, body, toc };
 }
 
-function page({ lang, base, title, description, body, here, cls = "", script = "" }) {
+function page({ lang, base, title, description, body, here, current, cls = "", script = "" }) {
   const t = T[lang];
   const frame = {
     lang,
     site: base,
     assets: `${base}assets/`,
-    current: here.startsWith("manual/") ? "manual" : "home",
+    current: current ?? (here.startsWith("manual/") ? "manual" : "home"),
     languages: Object.fromEntries(LANGS.map((l) => [l, `${base}${l}/${here}`])),
   };
   const alternates = LANGS.map(
@@ -367,6 +367,28 @@ function manualPage(lang, index, root) {
   });
 }
 
+/** Legal notice and privacy policy, also for the package catalogue (content/legal). */
+const LEGAL = ["imprint", "privacy"];
+
+function legalPage(lang, slug, root) {
+  const base = "../../";
+  const md = readFileSync(join(root, "content/legal", lang, `${slug}.md`), "utf8");
+  const { title, body } = renderManual(md, lang, base, root);
+  return page({
+    lang,
+    base,
+    title: `${title} – CustosHome`,
+    description: `${title} – CustosHome`,
+    body: `    <article class="doc legal">
+      <h1>${e(title)}</h1>
+      ${body}
+    </article>`,
+    here: `${slug}/`,
+    current: slug,
+    cls: "doc-page",
+  });
+}
+
 const chooser = `<!doctype html>
 <html lang="de">
 <head>
@@ -397,6 +419,7 @@ export function build(out = join(ROOT, "dist"), root = ROOT) {
   write(".nojekyll", "");
   for (const lang of LANGS) {
     write(`${lang}/index.html`, homePage(lang, "../"));
+    for (const slug of LEGAL) write(`${lang}/${slug}/index.html`, legalPage(lang, slug, root));
     MANUAL.forEach((entry, i) =>
       write(
         `${lang}/manual/${entry.slug ? `${entry.slug}/` : ""}index.html`,

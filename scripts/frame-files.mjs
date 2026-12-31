@@ -3,7 +3,7 @@
  *
  *   npm run frame -- ../custoshome-registry/frame
  *
- * The catalogue's `scripts/site-frame.mjs` fills in `{{ROOT}}` (way to the root of its site), `{{DE}}` and `{{EN}}`
+ * `basis-registry website` (`website.frame` in registry.yaml) fills in `{{ROOT}}` (way to the root of its site), `{{DE}}` and `{{EN}}`
  * (the page in each language) and `{{EXTRA}}` (links of its own in the foot).
  */
 import { cpSync, mkdirSync, writeFileSync } from "node:fs";

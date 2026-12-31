@@ -27,6 +27,7 @@ npm run check          # format, tests, build
 - A screenshot in a manual page: `![Caption](shot:name)`, taken by `scripts/screenshots.mjs`.
 - The watchman and the stage: `scripts/stage.mjs`, its questions in `content/home.mjs`, the movement in `assets/home.js` and `assets/style.css`. It stands still for people who reduce motion; the manual has none.
 - Head and foot of every page: `scripts/frame.mjs` and `assets/frame.css`. The package catalogue uses a copy: after a change run `npm run frame -- ../custoshome-registry/frame` and open a pull request there.
+- Legal notice and privacy policy: `content/legal/{de,en}/`, linked in the foot of every page and of the package catalogue. They name a real person on purpose. When a page starts to store or load something new, change the privacy policy with it.
 - The picture of the rights on the start page (`assets/images/`) shows CustosHome with made-up data, cut from `docs/screenshots/workbench-rights-{de,en}.png` of [custoshome](https://github.com/motom001/custoshome); renew it when the table changes.
 - Heading font: [Outfit](https://github.com/Outfitio/Outfit-Fonts) (OFL 1.1), in `assets/fonts/`.
 - Icons: [Lucide](https://lucide.dev) (ISC), in `assets/icons/`.

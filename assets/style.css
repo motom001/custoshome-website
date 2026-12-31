@@ -1519,6 +1519,11 @@ figure.shot .placeholder {
 .doc :is(h2, h3):hover .anchor {
   opacity: 1;
 }
+.legal {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-top: 32px;
+}
 .crumb {
   margin: 0;
   font-size: 0.9rem;
