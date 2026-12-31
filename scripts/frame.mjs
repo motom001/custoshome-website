@@ -23,7 +23,9 @@ const T = {
     source: "Quellcode",
     help: "Mitmachen",
     security: "Sicherheitslücke melden",
-    family: "Familie",
+    legal: "Rechtliches",
+    imprint: "Impressum",
+    privacy: "Datenschutz",
     familyText: "CustosHome gehört zur basis-app-Familie, wie Ablago und DomusVox.",
     licence: "Code: Apache-2.0, Open Source",
     suffix: ".de",
@@ -41,7 +43,9 @@ const T = {
     source: "Source code",
     help: "Contribute",
     security: "Report a vulnerability",
-    family: "Family",
+    legal: "Legal",
+    imprint: "Legal notice",
+    privacy: "Privacy",
     familyText: "CustosHome belongs to the basis-app family, like Ablago and DomusVox.",
     licence: "Code: Apache-2.0, open source",
     suffix: "",
@@ -51,7 +55,7 @@ const NAMES = { de: "Deutsch", en: "English" };
 
 /**
  * `site` is the address of the website's root and `assets` of its assets, both relative or absolute;
- * `current` is home, manual or packages; `languages` maps each language to this page's address in it.
+ * `current` is home, manual or packages (another page marks no link); `languages` maps each language to this page's address in it.
  */
 function parts({ lang, site, assets, catalogue }) {
   const t = T[lang];
@@ -98,7 +102,7 @@ export function footer({ lang, extra = "", ...where }) {
   return `<footer class="ch-foot">
     <div class="ch-in">
       <div class="ch-cols">
-        <div>${brand}<p>${t.claim}</p></div>
+        <div>${brand}<p>${t.claim}</p><p>${t.familyText}</p></div>
         <div><h2>CustosHome</h2>${list([
           [`${home}#features`, t.features],
           [`${home}manual/install/`, t.install],
@@ -110,7 +114,10 @@ export function footer({ lang, extra = "", ...where }) {
           [`${LINKS.source}/blob/main/CONTRIBUTING${t.suffix}.md`, t.help],
           [`${LINKS.source}/blob/main/SECURITY${t.suffix}.md`, t.security],
         ])}</div>
-        <div><h2>${t.family}</h2><p>${t.familyText}</p></div>
+        <div><h2>${t.legal}</h2>${list([
+          [`${home}imprint/`, t.imprint],
+          [`${home}privacy/`, t.privacy],
+        ])}</div>
       </div>
       <p class="ch-extra">${t.licence}${extra ? ` · ${extra}` : ""}</p>
     </div>

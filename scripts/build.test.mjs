@@ -99,6 +99,21 @@ describe("the website", () => {
         );
   });
 
+  it("links the legal notice and the privacy policy from every page, and has them in both languages", () => {
+    for (const lang of LANGS) {
+      const foot = readFileSync(join(out, lang, "manual/rights/index.html"), "utf8");
+      for (const slug of ["imprint", "privacy"]) {
+        expect(foot).toContain(`href="../../../${lang}/${slug}/"`);
+        expect(frameFiles()[`footer.${lang}.html`]).toContain(
+          `href="https://motom001.github.io/custoshome-website/${lang}/${slug}/"`,
+        );
+        const html = readFileSync(join(out, lang, slug, "index.html"), "utf8");
+        expect(html).toContain("Pirnaer Str.");
+        expect(html).toMatch(/href="mailto:\w+@ablago\.app"/);
+      }
+    }
+  });
+
   it("hands the package catalogue a head and foot with every gap it fills in", () => {
     const files = frameFiles();
     for (const lang of LANGS) {
