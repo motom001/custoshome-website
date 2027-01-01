@@ -10,6 +10,10 @@ An AI assistant such as Claude works with CustosHome on behalf of the person who
 
 > Claude in the browser, the desktop and the mobile app connects from the internet. For that, CustosHome must be reachable from outside over https, for example through your reverse proxy. Claude Code on a computer in your network works without.
 
+## Allow a new one
+
+Choose **+ AI assistant** and then **Allow a new AI assistant for 2 minutes**. Approve it within that time, with the steps below. CustosHome accepts no new one otherwise; those already approved keep connecting.
+
 ## Claude
 
 1. Open the connectors in Claude: [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
@@ -32,6 +36,17 @@ Start Claude Code, type `/mcp`, choose `custoshome` and sign in. The browser ope
 
 Any assistant that connects to an MCP server over HTTP with sign-in (OAuth) works. Enter the address, choose OAuth, leave client ID and secret empty and sign in when it asks you to.
 
+## An AI assistant for another person
+
+An AI assistant belongs to the person who approves it with their account. Only this person gets its approvals and notifications, nobody else, not even an admin. So everyone in the home can have their own:
+
+1. Create an account for the other person under **Workbench → Users**.
+2. Choose **+ AI assistant** and allow a new one for two minutes.
+3. The other person connects CustosHome in their own AI assistant and signs in **with their own account**, best in their own browser. If somebody else is still signed in there, **Use another account** helps.
+4. On their phone they turn on the notifications under **My account**.
+
+An AI assistant cannot be moved to another person. Disconnect it and let the other person approve it.
+
 ## Approved AI assistants
 
-At the bottom of the page you see every assistant that may act right now: for whom, since when, when last used, whether it only reads. **Disconnect** ends it at once; it can be connected again later. What it may do in detail you set under [Rights](../rights/).
+The list shows every assistant that may act right now: for whom, when last used, whether it only reads. Its page names who is **responsible** and since when it is connected. **Disconnect** ends it at once; it can be connected again later. What it may do in detail you set under [Rights](../rights/).
