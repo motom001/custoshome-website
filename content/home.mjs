@@ -141,7 +141,7 @@ export const HOME = {
           ["no no no", "read read read", "no no no", "no no no", "no no no"],
         ],
       ],
-      note: "Ein Beispiel zum Ausprobieren, es ändert nichts an deinem CustosHome. Lesen ist entweder erlaubt oder nicht, gefragt wird nur vor Änderungen. Auch einzelne Verbindungen, Personen und API-Schlüssel haben eigene Rechte.",
+      note: "Ein Beispiel zum Ausprobieren, es ändert nichts an deinem CustosHome. Gefragt wird gewöhnlich nur vor Änderungen, auf Wunsch auch vor dem Lesen. Auch einzelne Verbindungen, Personen und API-Schlüssel haben eigene Rechte.",
       link: "Berechtigungen im Handbuch",
     },
     star: {
@@ -537,7 +537,7 @@ export const HOME = {
           ["no no no", "read read read", "no no no", "no no no", "no no no"],
         ],
       ],
-      note: "An example to try, it changes nothing in your CustosHome. Reading is either allowed or not, you are asked only before changes. Single connections, people and API keys have their own rights too.",
+      note: "An example to try, it changes nothing in your CustosHome. You are usually asked only before changes, and before reading if you wish. Single connections, people and API keys have their own rights too.",
       link: "Rights in the manual",
     },
     star: {

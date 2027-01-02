@@ -5,8 +5,12 @@
  *
  *   /                         chooses the language of the browser (German without JavaScript)
  *   /de/  /en/                start page: what CustosHome does
- *   /de/manual/<page>/        manual (content/manual/<lang>/<page>.md, order in content/manual.mjs)
- *   /assets/                  style, logo, icons, screenshots (assets/screenshots/<lang>/<name>.png)
+ *   /de/manual/               start page of the manual: search and areas
+ *   /de/manual/<page>/        a page (content/manual/<page>.de.md, order and areas in content/manual.mjs)
+ *   /de/manual/search/search_index.json    the same search for the Workbench of CustosHome
+ *   /assets/                  style, icons, pictures of the start page
+ *
+ * Header, footer, manual and its search come from @basis-app/tooling/website, the same for every app of the family.
  *
  * Screenshots come from scripts/screenshots.mjs, taken of the newest CustosHome once a week by the workflow
  * "Pages". In Markdown `![text](shot:packages)` shows assets/screenshots/<lang>/packages.png, else the other
@@ -16,53 +20,31 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Marked } from "marked";
+import { LEGAL, buildManual, entriesOf } from "@basis-app/tooling/website";
 import { HOME, SYSTEMS } from "../content/home.mjs";
-import { MANUAL } from "../content/manual.mjs";
-import { LINKS, footer, header } from "./frame.mjs";
+import { MANUAL, START } from "../content/manual.mjs";
+import { CATALOGUE, HOME_AT, MANUAL_AT, REPOSITORY, SITE, SOURCE } from "./site.mjs";
 import { portrait, stage } from "./stage.mjs";
 import { crudx, phone, planCard, rightsDemo, visual } from "./visuals.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const LANGS = ["de", "en"];
-const T = {
-  de: {
-    lang: "Deutsch",
-    manual: "Handbuch",
-    contents: "Inhalt",
-    onThisPage: "Auf dieser Seite",
-    prev: "Zurück",
-    next: "Weiter",
-    edit: "Diese Seite auf GitHub verbessern",
-    missing: "Das Bild kommt mit dem nächsten wöchentlichen Lauf.",
-    shotNote:
-      "Bildschirmfotos zeigen die aktuelle Version mit erfundenen Daten und werden jede Woche neu aufgenommen.",
-    otherLang: "Bild in englischer Oberfläche",
-    menu: "Menü",
-    skip: "Zum Inhalt",
-  },
-  en: {
-    lang: "English",
-    manual: "Manual",
-    contents: "Contents",
-    onThisPage: "On this page",
-    prev: "Back",
-    next: "Next",
-    edit: "Improve this page on GitHub",
-    missing: "The picture comes with the next weekly run.",
-    shotNote:
-      "Screenshots show the current version with made-up data and are taken anew every week.",
-    otherLang: "Picture of the German interface",
-    menu: "Menu",
-    skip: "Skip to content",
-  },
+const SHOT_NOTE = {
+  de: "Bildschirmfotos zeigen die aktuelle Version mit erfundenen Daten und werden jede Woche neu aufgenommen.",
+  en: "Screenshots show the current version with made-up data and are taken anew every week.",
+};
+const SHOT_MISSING = {
+  de: "Das Bild kommt mit dem nächsten wöchentlichen Lauf.",
+  en: "The picture comes with the next weekly run.",
 };
 
 const e = (s) =>
@@ -95,93 +77,6 @@ export function shot(name, lang, root = ROOT) {
   return null;
 }
 
-/** Turns headings into anchors the way GitHub does, so links like #trusted keep working. */
-export function slugify(text) {
-  return text
-    .toLowerCase()
-    .replace(/<[^>]+>/g, "")
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .normalize("NFD")
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-");
-}
-
-/** Markdown of a manual page to HTML, with screenshots, heading anchors and the table of contents. */
-export function renderManual(md, lang, base, root = ROOT) {
-  const t = T[lang];
-  const toc = [];
-  const marked = new Marked({
-    gfm: true,
-    renderer: {
-      heading({ tokens, depth, text }) {
-        const html = this.parser.parseInline(tokens);
-        const explicit = /\s*\{#([a-z0-9-]+)\}\s*$/.exec(text);
-        const id = explicit ? explicit[1] : slugify(text);
-        const shown = explicit ? html.replace(/\s*\{#[a-z0-9-]+\}\s*$/, "") : html;
-        if (depth === 2) toc.push({ id, html: shown });
-        return `<h${depth} id="${id}">${shown} <a class="anchor" href="#${id}" aria-hidden="true">#</a></h${depth}>\n`;
-      },
-      image({ href, text }) {
-        if (!href.startsWith("shot:")) return `<img src="${e(href)}" alt="${e(text)}">`;
-        const name = href.slice(5);
-        const found = shot(name, lang, root);
-        if (!found)
-          return `<figure class="shot missing"><div class="placeholder">${e(t.missing)}</div><figcaption>${e(text)}</figcaption></figure>`;
-        const other = found.lang !== lang ? ` <span class="quiet">(${e(t.otherLang)})</span>` : "";
-        return `<figure class="shot"><a href="${base}${found.src.slice(1)}"><img src="${base}${found.src.slice(1)}" alt="${e(text)}" loading="lazy"></a><figcaption>${e(text)}${other}</figcaption></figure>`;
-      },
-      link({ href, tokens }) {
-        const inner = this.parser.parseInline(tokens);
-        // Links between manual pages: "packages/" stays relative; outside links open as usual.
-        return `<a href="${e(href)}">${inner}</a>`;
-      },
-    },
-  });
-  const body = marked.parse(md.replace(/^\s*# [^\n]*\n/, ""));
-  const title = /^\s*# ([^\n]*)/.exec(md)?.[1]?.trim() ?? "";
-  return { title, body, toc };
-}
-
-function page({ lang, base, title, description, body, here, current, cls = "", script = "" }) {
-  const t = T[lang];
-  const frame = {
-    lang,
-    site: base,
-    assets: `${base}assets/`,
-    current: current ?? (here.startsWith("manual/") ? "manual" : "home"),
-    languages: Object.fromEntries(LANGS.map((l) => [l, `${base}${l}/${here}`])),
-  };
-  const alternates = LANGS.map(
-    (l) => `\n  <link rel="alternate" hreflang="${l}" href="${base}${l}/${here}">`,
-  ).join("");
-  return `<!doctype html>
-<html lang="${lang}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${e(title)}</title>
-  <meta name="description" content="${e(description)}">${alternates}
-  <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${base}assets/style.css">
-  <link rel="stylesheet" href="${base}assets/frame.css">
-  <meta name="theme-color" content="#163a5c">${script ? `\n  <script>document.documentElement.classList.add("js")</script>\n  <script type="module" src="${base}assets/${script}"></script>` : ""}
-</head>
-<body class="${cls}">
-  <a class="skip" href="#main">${e(t.skip)}</a>
-  ${header(frame)}
-  <main id="main">
-${body}
-  </main>
-  ${footer({ ...frame, extra: `Icons: <a href="${base}assets/icons/LICENSE">Lucide (ISC)</a>` })}
-</body>
-</html>
-`;
-}
-
 /** Direct access, a simple proxy and CustosHome side by side; the mark is said in words too. */
 function compare({ methods, rows, marks, note, topic, explain, hint }, manual) {
   const mark = { yes: "M5 12.5l4.5 4.5L19 7.5", no: "M7 7l10 10M17 7L7 17", some: "M6 12h12" };
@@ -207,8 +102,8 @@ function homePage(lang, base) {
   const h = HOME[lang];
   const links = {
     manual: `${base}${lang}/manual/`,
-    catalogue: `${LINKS.catalogue}${lang === "de" ? "" : "en/"}`,
-    source: LINKS.source,
+    catalogue: `${CATALOGUE}${lang === "de" ? "" : "en/"}`,
+    source: SOURCE,
   };
   const table = `${base}assets/images/rights-table-${lang}.png`;
   const shots = h.shots.items
@@ -294,7 +189,7 @@ function homePage(lang, base) {
     <section>
       <h2>${e(h.shots.title)}</h2>
       <div class="shots">${shots}</div>
-      <p class="quiet small">${e(T[lang].shotNote)}</p>
+      <p class="quiet small">${e(SHOT_NOTE[lang])}</p>
     </section>`
         : ""
     }
@@ -313,81 +208,65 @@ function homePage(lang, base) {
       <ol class="steps">${h.install.steps.map((s) => `<li>${fill(s, links)}</li>`).join("")}</ol>
       <p><a class="button primary" href="${links.manual}install/">${e(h.install.more)}</a></p>
     </section>`;
-  return page({
+  return SITE.page({
     lang,
-    base,
+    path: `${lang}/`,
+    languages: HOME_AT,
+    current: "start",
     title: h.title,
     description: h.description,
-    body,
-    here: "",
-    cls: "home",
-    script: "home.js",
+    main: `<div class="home">\n${body}\n</div>`,
+    extra: `Icons: <a href="${base}assets/icons/LICENSE">Lucide (ISC)</a>`,
+    styles: ["assets/style.css"],
+    head: `<script>document.documentElement.classList.add("js")</script>\n<script type="module" src="${base}assets/home.js"></script>\n`,
   });
 }
 
-function manualPage(lang, index, root) {
-  const t = T[lang];
-  const entry = MANUAL[index];
-  const depth = entry.slug ? 3 : 2;
-  const base = "../".repeat(depth);
-  const file = join(root, "content/manual", lang, `${entry.slug || "index"}.md`);
-  const md = readFileSync(file, "utf8");
-  const { title, body, toc } = renderManual(md, lang, base, root);
-  const here = `manual/${entry.slug ? `${entry.slug}/` : ""}`;
-  const href = (x) => `${base}${lang}/manual/${x.slug ? `${x.slug}/` : ""}`;
-  const prev = MANUAL[index - 1];
-  const next = MANUAL[index + 1];
-  const nav = `<nav class="side" aria-label="${e(t.contents)}"><p class="side-title"><a href="${base}${lang}/manual/">${e(t.manual)}</a></p><ol>${MANUAL.map(
-    (x, i) =>
-      `<li><a href="${href(x)}"${i === index ? ' aria-current="page"' : ""}>${e(x[lang])}</a></li>`,
-  ).join("")}</ol></nav>`;
-  const onPage =
-    toc.length > 1
-      ? `<nav class="toc" aria-label="${e(t.onThisPage)}"><p>${e(t.onThisPage)}</p><ul>${toc.map((x) => `<li><a href="#${x.id}">${x.html}</a></li>`).join("")}</ul></nav>`
-      : "";
-  const article = `    <div class="manual">
-      ${nav}
-      <article class="doc">
-        <p class="crumb"><a href="${base}${lang}/manual/">${e(t.manual)}</a></p>
-        <h1>${e(title)}</h1>
-        ${onPage}
-        ${body}
-        <nav class="pager">${prev ? `<a href="${href(prev)}">← ${e(prev[lang])}</a>` : "<span></span>"}${next ? `<a href="${href(next)}">${e(next[lang])} →</a>` : ""}</nav>
-        <p class="quiet small"><a href="${LINKS.website}/edit/main/content/manual/${lang}/${entry.slug || "index"}.md">${e(t.edit)}</a> · ${e(t.shotNote)}</p>
-      </article>
-    </div>`;
-  return page({
-    lang,
-    base,
-    title: `${title} – CustosHome ${t.manual}`,
-    description: HOME[lang].description,
-    body: article,
-    here,
-    cls: "doc-page",
-  });
+/**
+ * The Markdown of the manual with its screenshots, in a folder of its own: `shot:packages` becomes the picture of the
+ * page's language. A picture that is not taken yet is a drawing that says so.
+ */
+function prepared(root) {
+  const folder = mkdtempSync(join(tmpdir(), "custoshome-manual-"));
+  const at = (...path) => join(folder, "content/manual", ...path);
+  mkdirSync(at("shots"), { recursive: true });
+  for (const lang of LANGS) {
+    writeFileSync(
+      at("shots", `missing-${lang}.svg`),
+      `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="120" viewBox="0 0 640 120"><rect x="1" y="1" width="638" height="118" rx="10" fill="#eef2f6" stroke="#8a97a5" stroke-dasharray="6 5"/><text x="320" y="66" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#3b4855">${SHOT_MISSING[lang]}</text></svg>\n`,
+    );
+    for (const { slug } of MANUAL) {
+      const file = `${slug}${lang === "de" ? ".de" : ""}.md`;
+      const text = readFileSync(join(root, "content/manual", file), "utf8");
+      writeFileSync(
+        at(file),
+        text.replace(/\(shot:([\w-]+)\)/g, (_, name) => {
+          const found = shot(name, lang, root);
+          if (!found) return `(shots/missing-${lang}.svg)`;
+          const own = `${name}-${found.lang}.png`;
+          cpSync(join(root, found.src), at("shots", own));
+          return `(shots/${own})`;
+        }),
+      );
+    }
+  }
+  return folder;
 }
 
-/** Legal notice and privacy policy, also for the package catalogue (content/legal). */
-const LEGAL = ["imprint", "privacy"];
-
-function legalPage(lang, slug, root) {
-  const base = "../../";
-  const md = readFileSync(join(root, "content/legal", lang, `${slug}.md`), "utf8");
-  const { title, body } = renderManual(md, lang, base, root);
-  return page({
-    lang,
-    base,
-    title: `${title} – CustosHome`,
-    description: `${title} – CustosHome`,
-    body: `    <article class="doc legal">
-      <h1>${e(title)}</h1>
-      ${body}
-    </article>`,
-    here: `${slug}/`,
-    current: slug,
-    cls: "doc-page",
+/** The search of the manual in the form of mkdocs: that is what the Workbench of CustosHome reads. */
+const searchIndex = (pages, lang) =>
+  JSON.stringify({
+    config: { lang: [lang] },
+    docs: pages
+      .filter((page) => page.lang === lang && page.file)
+      .flatMap((page) =>
+        entriesOf(page.html, 0).map(([, anchor, heading, text]) => ({
+          location: `${page.path.slice(MANUAL_AT[lang].length)}${anchor && `#${anchor}`}`,
+          title: heading || page.title,
+          text,
+        })),
+      ),
   });
-}
 
 const chooser = `<!doctype html>
 <html lang="de">
@@ -405,43 +284,78 @@ const chooser = `<!doctype html>
 </html>
 `;
 
+/** Legal notice and privacy policy stand on basis-app.de for the whole family; the old addresses lead there. */
+const moved = (lang, to) => `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>CustosHome</title>
+  <meta http-equiv="refresh" content="0; url=${to}">
+</head>
+<body><p><a href="${to}">${to}</a></p></body>
+</html>
+`;
+
 /** Builds the whole site into `out`. Returns the list of written files (relative). */
 export function build(out = join(ROOT, "dist"), root = ROOT) {
   rmSync(out, { recursive: true, force: true });
   const files = [];
   const write = (rel, content) => {
-    mkdirSync(dirname(join(out, rel)), { recursive: true });
-    writeFileSync(join(out, rel), content);
-    files.push(rel);
+    const file = rel === "" || rel.endsWith("/") ? `${rel}index.html` : rel;
+    mkdirSync(dirname(join(out, file)), { recursive: true });
+    writeFileSync(join(out, file), content);
+    files.push(file);
   };
   write("index.html", chooser);
   write("404.html", chooser.replace("location.hash", '""'));
   write(".nojekyll", "");
+  const folder = prepared(root);
+  const manual = buildManual({
+    root: folder,
+    repository: REPOSITORY,
+    images: "assets/manual/",
+    start: { path: MANUAL_AT, ...START },
+    pages: MANUAL.map(({ slug, area, ...name }) => ({
+      id: slug,
+      source: `content/manual/${slug}`,
+      area,
+      name,
+      path: { de: `${MANUAL_AT.de}${slug}/`, en: `${MANUAL_AT.en}${slug}/` },
+    })),
+  });
   for (const lang of LANGS) {
-    write(`${lang}/index.html`, homePage(lang, "../"));
-    for (const slug of LEGAL) write(`${lang}/${slug}/index.html`, legalPage(lang, slug, root));
-    MANUAL.forEach((entry, i) =>
-      write(
-        `${lang}/manual/${entry.slug ? `${entry.slug}/` : ""}index.html`,
-        manualPage(lang, i, root),
-      ),
-    );
+    write(HOME_AT[lang], homePage(lang, "../"));
+    write(`${lang}/imprint/`, moved(lang, LEGAL.notice[lang]));
+    write(`${lang}/privacy/`, moved(lang, LEGAL.privacy[lang]));
+    write(`${MANUAL_AT[lang]}search/search_index.json`, searchIndex(manual.pages, lang));
   }
+  for (const page of manual.pages)
+    write(
+      page.path,
+      SITE.page({
+        ...page,
+        current: "manual",
+        title: page.file ? `${page.title} – CustosHome` : `CustosHome: ${page.title}`,
+      }),
+    );
+  for (const { path, content } of manual.files) write(path, content);
   cpSync(join(root, "assets"), join(out, "assets"), { recursive: true });
-  for (const f of [
-    "logo-wordmark.svg",
-    "logo-wordmark-dark.svg",
-    "logo-mark.svg",
-    "logo-mark-dark.svg",
-    "app-icon.svg",
-    "favicon.svg",
+  for (const { from, to } of manual.pictures) cpSync(join(folder, from), join(out, to));
+  rmSync(folder, { recursive: true });
+  for (const [from, to] of [
+    ["@basis-app/ui/tokens.css", "tokens.css"],
+    ["@basis-app/ui/web.css", "web.css"],
+    ["@basis-app/tooling/website/manual.css", "manual.css"],
   ])
-    cpSync(join(root, "docs/logo", f), join(out, "assets", f));
+    cpSync(fileURLToPath(import.meta.resolve(from)), join(out, "assets", to));
+  cpSync(join(root, "docs/logo/favicon.svg"), join(out, "assets/favicon.svg"));
+  cpSync(join(root, "docs/logo/app-icon.svg"), join(out, "assets/logo.svg"));
   return files;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const out = process.argv[2] ?? join(ROOT, "dist");
   const files = build(out);
-  console.log(`website: ${files.length} pages in ${out}`);
+  console.log(`website: ${files.length} files in ${out}`);
 }

@@ -76,6 +76,41 @@ async function snap(page, lang, name, options = {}) {
   taken.push(`${lang}/${name}`);
 }
 
+/** A question as an assistant asks it. No assistant is connected here, so the answer of the server is made up. */
+const question = (lang) => ({
+  id: "q1",
+  app: "Claude",
+  tool: "home_assistant.setup.change",
+  title: { en: "Set up many entries at once", de: "Viele Einträge auf einmal einrichten" },
+  scope: "home_assistant",
+  scopeTitle: { en: "Home Assistant", de: "Home Assistant" },
+  preview: lang === "de" ? "Löscht den Bereich „Abstellraum“." : "Deletes the area “Box room”.",
+  input: JSON.stringify({ action: "delete", what: "area", items: [{ id: "box_room" }] }, null, 2),
+  deletes: true,
+  askedAt: Date.now(),
+  until: Date.now() + 9 * 60_000,
+  table: [
+    {
+      system: { en: "Home Assistant", de: "Home Assistant" },
+      rows: [
+        {
+          title: { en: "Set up many entries at once", de: "Viele Einträge auf einmal einrichten" },
+          choices: ["area"],
+          rights: ["D"],
+        },
+      ],
+    },
+  ],
+  origin: {
+    chat: lang === "de" ? "Wohnung umräumen" : "Rearrange the flat",
+    why:
+      lang === "de"
+        ? "Du möchtest leere Bereiche in Home Assistant loswerden."
+        : "You want to get rid of empty areas in Home Assistant.",
+    program: "Claude-User",
+  },
+});
+
 async function signIn(page) {
   await page.goto(`${BASE}/signin`);
   await page.fill("input[name=email]", EMAIL);
@@ -199,6 +234,12 @@ try {
     await snap(page, lang, "log");
     await workbench(page, "/logging", "main form");
     await snap(page, lang, "logging");
+    await workbench(page, "/errors", "main");
+    await snap(page, lang, "errors");
+    await workbench(page, "/health", "main");
+    await snap(page, lang, "health");
+    await workbench(page, "/backup", "main");
+    await snap(page, lang, "backup");
     await workbench(page, "/versions");
     await snap(page, lang, "versions");
     await workbench(page, "", "main");
@@ -216,6 +257,17 @@ try {
     await page.locator(".ba-calls-list a[href^='/my-calls/']").first().click();
     await page.waitForSelector(".ch-ap__card", { timeout: 20_000 });
     await snap(page, lang, "my-calls");
+    await page.route("**/api/approvals", async (route) => {
+      const answer = await route.fetch();
+      await route.fulfill({
+        response: answer,
+        json: { ...(await answer.json()), waiting: [question(lang)] },
+      });
+    });
+    await page.goto(`${BASE}/approvals`);
+    await page.waitForSelector(".ch-ap__card", { timeout: 20_000 });
+    await snap(page, lang, "approvals");
+    await page.unroute("**/api/approvals");
     await page.goto(`${BASE}/account`);
     await page.waitForSelector(".ba-acc", { timeout: 20_000 });
     await snap(page, lang, "account");

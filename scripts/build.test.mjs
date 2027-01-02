@@ -2,10 +2,11 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } 
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LEGAL } from "@basis-app/tooling/website";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { MANUAL } from "../content/manual.mjs";
 import { frameFiles } from "./frame-files.mjs";
-import { LANGS, build, renderManual, slugify } from "./build.mjs";
+import { LANGS, build } from "./build.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 let out;
@@ -29,9 +30,6 @@ describe("the website", () => {
     for (const lang of LANGS) {
       expect(existsSync(join(out, lang, "index.html"))).toBe(true);
       for (const entry of MANUAL) {
-        expect(existsSync(join(ROOT, "content/manual", lang, `${entry.slug || "index"}.md`))).toBe(
-          true,
-        );
         const page = join(out, lang, "manual", entry.slug, "index.html");
         expect(existsSync(page), page).toBe(true);
       }
@@ -40,8 +38,23 @@ describe("the website", () => {
 
   it("keeps the slugs CustosHome links to from its ? icons", () => {
     const slugs = MANUAL.map((x) => x.slug);
-    for (const s of ["packages", "connections", "rights", "ai-assistants", "backup", "versions"])
+    for (const s of [
+      "packages",
+      "connections",
+      "rights",
+      "ai-assistants",
+      "sign-in-protection",
+      "backup",
+      "log",
+      "health",
+      "versions",
+    ])
       expect(slugs).toContain(s);
+    for (const lang of LANGS) {
+      const page = (slug) => readFileSync(join(out, lang, "manual", slug, "index.html"), "utf8");
+      expect(page("backup")).toContain('id="emergency-sheet"');
+      expect(page("log")).toContain('id="errors"');
+    }
   });
 
   it("links only to pages and anchors that exist", () => {
@@ -85,42 +98,48 @@ describe("the website", () => {
     expect(readFileSync(join(out, "assets/style.css"), "utf8")).not.toMatch(/url\("?https?:/);
   });
 
-  it("has the same foot and the same links in the head on every page of a language", () => {
-    const part = (file, tag) =>
-      new RegExp(`<${tag} class="ch-.*?</${tag}>`, "s")
-        .exec(readFileSync(file, "utf8"))[0]
-        .replace(/ aria-current="true"/g, "")
-        .replace(/<div class="ch-lang".*?<\/div>/s, "")
-        .replace(/"(\.\.\/)+/g, '"/');
+  it("has the header and footer of the family, and its legal pages, on every page", () => {
     for (const lang of LANGS)
-      for (const tag of ["header", "footer"])
-        expect(part(join(out, lang, "manual/rights/index.html"), tag)).toBe(
-          part(join(out, lang, "index.html"), tag),
-        );
+      for (const page of ["", "manual/", "manual/rights/"]) {
+        const html = readFileSync(join(out, lang, page, "index.html"), "utf8");
+        expect(html).toContain('<header class="ba-site-header">');
+        expect(html).toContain(`https://basis-app.de/social/custoshome-${lang}.png`);
+        for (const pages of Object.values(LEGAL)) expect(html).toContain(`href="${pages[lang]}"`);
+      }
   });
 
-  it("links the legal notice and the privacy policy from every page, and has them in both languages", () => {
+  it("leads from the old legal pages to those of the family", () => {
     for (const lang of LANGS) {
-      const foot = readFileSync(join(out, lang, "manual/rights/index.html"), "utf8");
-      for (const slug of ["imprint", "privacy"]) {
-        expect(foot).toContain(`href="../../../${lang}/${slug}/"`);
-        expect(frameFiles()[`footer.${lang}.html`]).toContain(
-          `href="https://motom001.github.io/custoshome-website/${lang}/${slug}/"`,
-        );
-        const html = readFileSync(join(out, lang, slug, "index.html"), "utf8");
-        expect(html).toContain("Pirnaer Str.");
-        expect(html).toMatch(/href="mailto:\w+@ablago\.app"/);
+      const at = (slug) => readFileSync(join(out, lang, slug, "index.html"), "utf8");
+      expect(at("imprint")).toContain(LEGAL.notice[lang]);
+      expect(at("privacy")).toContain(LEGAL.privacy[lang]);
+    }
+  });
+
+  it("gives the Workbench a search index whose places exist", () => {
+    for (const lang of LANGS) {
+      const root = join(out, lang, "manual");
+      const { docs } = JSON.parse(readFileSync(join(root, "search/search_index.json"), "utf8"));
+      expect(docs.filter((x) => !x.location.includes("#"))).toHaveLength(MANUAL.length);
+      for (const { location, title, text } of docs) {
+        const [path, anchor] = location.split("#");
+        const html = readFileSync(join(root, path, "index.html"), "utf8");
+        if (anchor) expect(html, location).toContain(`id="${anchor}"`);
+        expect(title, location).not.toBe("");
+        expect(text, location).not.toMatch(/<[a-z]/);
       }
     }
   });
 
-  it("hands the package catalogue a head and foot with every gap it fills in", () => {
+  it("hands the package catalogue a header and footer with every gap it fills in", () => {
     const files = frameFiles();
     for (const lang of LANGS) {
-      expect(files[`header.${lang}.html`]).toContain("{{ROOT}}frame/logo-wordmark.svg");
+      expect(files[`header.${lang}.html`]).toContain("{{ROOT}}frame/logo.svg");
       expect(files[`header.${lang}.html`]).toContain(lang === "de" ? "{{EN}}" : "{{DE}}");
       expect(files[`footer.${lang}.html`]).toContain("{{EXTRA}}");
+      expect(files[`footer.${lang}.html`]).toContain(LEGAL.notice[lang]);
     }
+    expect(files["frame.css"]).toContain(".ba-site-header");
   });
 
   it("asks only for screenshots the screenshot script takes", () => {
@@ -131,28 +150,11 @@ describe("the website", () => {
     for (const lang of LANGS)
       for (const entry of MANUAL) {
         const md = readFileSync(
-          join(ROOT, "content/manual", lang, `${entry.slug || "index"}.md`),
+          join(ROOT, "content/manual", `${entry.slug}${lang === "de" ? ".de" : ""}.md`),
           "utf8",
         );
         for (const [, name] of md.matchAll(/\(shot:([\w-]+)\)/g))
           expect(taken, name).toContain(name);
       }
-  });
-});
-
-describe("renderManual", () => {
-  it("gives headings ids and a table of contents, and shows a placeholder for a missing screenshot", () => {
-    const md =
-      "# Title\n\n## First step\n\n## Set up {#setup}\n\n![A picture](shot:does-not-exist)\n";
-    const { title, body, toc } = renderManual(md, "en", "../", join(tmpdir(), "nothing-here"));
-    expect(title).toBe("Title");
-    expect(toc.map((x) => x.id)).toEqual(["first-step", "setup"]);
-    expect(body).toContain('id="setup"');
-    expect(body).not.toContain("{#setup}");
-    expect(body).toContain("A picture");
-  });
-
-  it("makes ids from German words", () => {
-    expect(slugify("Bestätigung vor dem Ändern")).toMatch(/^[a-z0-9-]+$/);
   });
 });

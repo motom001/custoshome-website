@@ -30,7 +30,7 @@ if (fine) {
   fine.addEventListener("click", ({ target }) => {
     const field = target.closest("button");
     if (!field) return;
-    // Reading is never asked about: allowed or not.
+    // The example keeps reading simple: allowed or not.
     const { letter } = field.dataset;
     const order = letter === "R" ? ["read", "no"] : ["ask", "free", "no"];
     const state = order[(order.indexOf(field.dataset.state) + 1) % order.length];
