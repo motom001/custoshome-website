@@ -19,7 +19,7 @@ With the first sheet the nightly backup switches itself on, and the first backup
 
 ## What happens by itself
 
-- **Every night at 02:00** a backup is made. The container counts in UTC; for your own time set `TZ`, for example `TZ=Europe/Berlin`.
+- **Every night at 02:00** a backup is made. That is the time of the time zone under **Workbench → Region** ([look and region](look.md)).
 - The newest 7 daily, 4 weekly and 3 monthly backups stay. Backups made by hand stay until you delete them.
 - **Every Sunday** CustosHome restores the newest backup on trial, without touching your data.
 - The **overview** tells you when a backup failed or the last one is older than two days.

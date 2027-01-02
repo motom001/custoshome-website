@@ -27,6 +27,12 @@ export const MANUAL = [
   { slug: "rights", area: "manage", de: "Berechtigungen", en: "Rights" },
   { slug: "sign-in-protection", area: "manage", de: "Anmeldeschutz", en: "Sign-in protection" },
   { slug: "backup", area: "manage", de: "Sicherung", en: "Backup" },
+  {
+    slug: "look",
+    area: "manage",
+    de: "Aussehen, Sprache und Region",
+    en: "Look, language and region",
+  },
   { slug: "versions", area: "manage", de: "Versionen und Updates", en: "Versions and updates" },
   {
     slug: "privacy",
