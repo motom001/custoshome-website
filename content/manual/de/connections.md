@@ -14,9 +14,18 @@ Schneller geht es über [Gefunden](../overview/#gefunden): Was CustosHome im Hei
 
 ![Eine neue Verbindung](shot:connection)
 
+## Eine Verbindung testen
+
+Auf der Seite jeder Verbindung gibt es den Abschnitt **Testen**. Dort siehst du selbst, was ein Werkzeug zurückgibt, ohne einen Assistenten zu fragen:
+
+1. Wähle ein Werkzeug. Oben stehen die, die nur lesen, darunter die, die etwas ändern.
+2. Fülle aus, was es braucht, und wähle **Aufrufen**. Die Antwort steht gleich darunter.
+
+Es ist ein echter Aufruf. Steht „Nach Bestätigung“ am Werkzeug, siehst du zuerst, was sich ändern würde, und erst mit **Bestätigen und ausführen** passiert es. Bei „Schreiben“ ändert es sofort.
+
 ## Eine Verbindung vorübergehend deaktivieren
 
-Soll ein Gerät eine Weile in Ruhe gelassen werden, öffne seine Verbindung und wähle oben neben dem Zustand **Deaktivieren**. In der Liste steht sie dann grau als „deaktiviert“. Kein Assistent sieht ihre Werkzeuge, und CustosHome fragt das Gerät nicht mehr. Adresse, Zugangsdaten, Berechtigungen und Verlauf bleiben. **Wieder aktivieren** an derselben Stelle holt sie zurück.
+Soll ein Gerät eine Weile in Ruhe gelassen werden, öffne seine Verbindung und schalte oben neben dem Zustand **Aktiv** aus. In der Liste steht sie dann grau als „deaktiviert“. Kein Assistent sieht ihre Werkzeuge, und CustosHome fragt das Gerät nicht mehr. Adresse, Zugangsdaten, Berechtigungen und Verlauf bleiben. Derselbe Schalter holt sie zurück.
 
 Steht dort „abgeschaltet“ in Rot, warst das nicht du: Das Gerät hat die Zugangsdaten zu oft abgelehnt, und CustosHome hat selbst aufgehört zu fragen. Prüfe die Zugangsdaten und wähle **Wieder einschalten**.
 
