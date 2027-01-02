@@ -53,19 +53,15 @@ jobs:
             -v /var/run/docker.sock:/var/run/docker.sock:ro \
             ghcr.io/motom001/custoshome:next
           for _ in $(seq 1 60); do
-            code=$(docker logs custoshome 2>&1 | grep -oE 'Setup code for CustosHome: +[A-Z0-9-]+' | awk '{print $NF}' | tail -1)
-            [ -n "$code" ] && break
+            curl -fsS http://localhost:3000/api/setup >/dev/null 2>&1 && ready=1 && break
             sleep 2
           done
-          [ -n "$code" ] || { docker logs custoshome; exit 1; }
-          echo "::add-mask::$code"
-          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ -n "${ready:-}" ] || { docker logs custoshome; exit 1; }
 
       - name: Take the screenshots
         if: steps.custoshome.outcome == 'success'
         env:
           CUSTOSHOME_URL: http://localhost:3000
-          CUSTOSHOME_SETUP_CODE: ${{ steps.custoshome.outputs.code }}
         run: |
           npx playwright install --with-deps chromium
           npm run screenshots

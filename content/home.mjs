@@ -394,7 +394,7 @@ export const HOME = {
       title: "In drei Schritten zu Hause",
       steps: [
         "<strong>Starten:</strong> die <code>docker-compose.yml</code> auf deinen Server kopieren und <code>docker compose up -d</code>. Einzustellen ist nichts.",
-        "<strong>Einrichten:</strong> CustosHome im Browser öffnen, den Einrichtungscode aus dem Log eingeben, Passwort setzen.",
+        "<strong>Einrichten:</strong> CustosHome im Browser öffnen, Konto anlegen, fertig.",
         "<strong>Anbinden:</strong> in claude.ai einen Konnektor mit der Adresse von CustosHome anlegen – fertig. Danach Pakete für deine Systeme installieren.",
       ],
       more: "Schritt für Schritt im Handbuch",
@@ -790,7 +790,7 @@ export const HOME = {
       title: "Home in three steps",
       steps: [
         "<strong>Start:</strong> copy the <code>docker-compose.yml</code> to your server and run <code>docker compose up -d</code>. Nothing needs to be set.",
-        "<strong>Set up:</strong> open CustosHome in the browser, type the setup code from the log, set your password.",
+        "<strong>Set up:</strong> open CustosHome in the browser, make your account, done.",
         "<strong>Connect:</strong> add a connector with the address of CustosHome in claude.ai – done. Then install the packages for your systems.",
       ],
       more: "Step by step in the manual",

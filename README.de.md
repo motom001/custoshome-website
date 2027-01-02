@@ -18,7 +18,7 @@ Startseite und Handbuch (Deutsch und Englisch) entstehen aus `content/` und werd
 ```sh
 npm ci
 npm run build          # dist/, ohne Bildschirmfotos: das Handbuch zeigt Platzhalter
-npm run screenshots    # braucht ein laufendes, frisches CustosHome: CUSTOSHOME_URL, CUSTOSHOME_SETUP_CODE
+npm run screenshots    # braucht ein laufendes, frisches CustosHome: CUSTOSHOME_URL
 npm run check          # Format, Tests, Bauen
 ```
 

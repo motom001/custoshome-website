@@ -18,7 +18,7 @@ The start page and the manual (German and English) are built from `content/` and
 ```sh
 npm ci
 npm run build          # dist/, without screenshots: the manual shows placeholders
-npm run screenshots    # needs a running, fresh CustosHome: CUSTOSHOME_URL, CUSTOSHOME_SETUP_CODE
+npm run screenshots    # needs a running, fresh CustosHome: CUSTOSHOME_URL
 npm run check          # format, tests, build
 ```
 

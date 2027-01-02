@@ -309,7 +309,7 @@ function homePage(lang, base) {
     </section>
     <section class="band">
       <h2>${e(h.install.title)}</h2>
-      <pre class="terminal" aria-hidden="true"><span class="typed">$ docker compose up -d</span>\n<span class="reply">Setup code for CustosHome:  ABCD-1234</span></pre>
+      <pre class="terminal" aria-hidden="true"><span class="typed">$ docker compose up -d</span>\n<span class="reply">✔ Container custoshome  Started</span></pre>
       <ol class="steps">${h.install.steps.map((s) => `<li>${fill(s, links)}</li>`).join("")}</ol>
       <p><a class="button primary" href="${links.manual}install/">${e(h.install.more)}</a></p>
     </section>`;
