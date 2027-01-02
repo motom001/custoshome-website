@@ -19,8 +19,8 @@
   "devDependencies": {
     "@basis-app/tooling": "^1.4.0",
     "@basis-app/ui": "^0.15.0",
-    "playwright": "^1.66.0",
-    "prettier": "^3.10.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
     "vitest": "^5.1.2"
   }
 }
