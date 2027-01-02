@@ -17,19 +17,18 @@ Einzustellen ist nichts. CustosHome findet den Docker-Socket selbst, legt seinen
 
 ## 2. Einrichten {#einrichten}
 
-Beim ersten Start schreibt CustosHome einen **Einrichtungscode** ins Log und in die Datei `SETUP_CODE` im Datenordner:
+Öffne CustosHome gleich nach dem Start im Browser, über deinen Reverse Proxy oder auf dem Server selbst. Ein Assistent führt dich durch vier Schritte:
 
-```sh
-docker compose logs custoshome
-```
+1. **Sprache:** in welcher CustosHome mit dir spricht.
+2. **Dein Konto:** Name, E-Mail-Adresse und Passwort. Mit ihm verwaltest du CustosHome.
+3. **Öffentliche Adresse:** die Adresse, unter der dein KI-Assistent CustosHome erreicht. Eingetragen ist die, unter der du die Seite geöffnet hast.
+4. **Zusammenfassung:** Erst mit **Jetzt einrichten** wird etwas angelegt. Danach bist du angemeldet.
 
-Öffne CustosHome im Browser. Die Seite fragt nach dem Code, der E-Mail-Adresse des Admins und der öffentlichen Adresse (vorausgefüllt mit der Adresse, unter der du die Seite geöffnet hast).
+![Der Assistent beim ersten Start](shot:setup)
 
-![Die Seite „CustosHome einrichten“](shot:setup)
+> Wer ein frisches CustosHome zuerst öffnet, richtet es ein und wird sein Admin. Mach es deshalb gleich nach dem Start. Danach ist der Assistent für immer geschlossen.
 
-Auf der nächsten Seite legst du dein Passwort fest. Danach meldest du dich mit E-Mail-Adresse und Passwort an.
-
-![Passwort festlegen](shot:password)
+![Die Zusammenfassung vor dem Einrichten](shot:setup-summary)
 
 ## 3. Weiter geht's
 
@@ -40,12 +39,11 @@ Auf der nächsten Seite legst du dein Passwort fest. Danach meldest du dich mit 
 
 Keine ist nötig; jede überschreibt nur. Alle beginnen mit `CUSTOSHOME_`:
 
-| Variable                   | Was                                                                      |
-| -------------------------- | ------------------------------------------------------------------------ |
-| `CUSTOSHOME_PUBLIC_URL`    | die https-Adresse, unter der Claude CustosHome erreicht                  |
-| `CUSTOSHOME_ADMIN_EMAIL`   | der erste Admin; mit öffentlicher Adresse entfällt die Einrichtungsseite |
-| `CUSTOSHOME_DOCKER_SOCKET` | ein anderer Pfad, oder `off` für kein Docker                             |
-| `CUSTOSHOME_PORT`          | Port im Container, Standard `3000`                                       |
-| `CUSTOSHOME_DATA_DIR`      | Datenordner, Standard `/data`                                            |
+| Variable                   | Was                                                     |
+| -------------------------- | ------------------------------------------------------- |
+| `CUSTOSHOME_PUBLIC_URL`    | die https-Adresse, unter der Claude CustosHome erreicht |
+| `CUSTOSHOME_DOCKER_SOCKET` | ein anderer Pfad, oder `off` für kein Docker            |
+| `CUSTOSHOME_PORT`          | Port im Container, Standard `3000`                      |
+| `CUSTOSHOME_DATA_DIR`      | Datenordner, Standard `/data`                           |
 
 Mehr dazu, zum Docker-Socket und zum Datenordner auf einem NAS: [docs/deploy.de.md](https://github.com/motom001/custoshome/blob/main/docs/deploy.de.md).

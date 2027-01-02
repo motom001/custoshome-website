@@ -17,19 +17,18 @@ There is nothing to set. CustosHome finds the Docker socket by itself, creates i
 
 ## 2. Set up {#setup}
 
-On the first start CustosHome writes a **setup code** to the log and to the file `SETUP_CODE` in its data folder:
+Open CustosHome in your browser right after the start, through your reverse proxy or on the server itself. An assistant leads you through four steps:
 
-```sh
-docker compose logs custoshome
-```
+1. **Language:** the one CustosHome speaks with you.
+2. **Your account:** name, email address and password. With it you manage CustosHome.
+3. **Public address:** the address at which your AI assistant reaches CustosHome. It is filled in with the address you opened the page with.
+4. **Summary:** nothing is made before **Set up now**. Then you are signed in.
 
-Open CustosHome in your browser. The page asks for the code, the admin's email address and the public address (filled in with the address you opened the page with).
+![The assistant of the first start](shot:setup)
 
-![The page "Set up CustosHome"](shot:setup)
+> Whoever opens a fresh CustosHome first sets it up and becomes its admin. So do it right after the start. Then the assistant is closed for good.
 
-On the next page you choose your password. Then you sign in with email address and password.
-
-![Choose a password](shot:password)
+![The summary before setting up](shot:setup-summary)
 
 ## 3. What next
 
@@ -40,12 +39,11 @@ On the next page you choose your password. Then you sign in with email address a
 
 None is needed; each one only overrides. All start with `CUSTOSHOME_`:
 
-| Variable                   | What                                                                      |
-| -------------------------- | ------------------------------------------------------------------------- |
-| `CUSTOSHOME_PUBLIC_URL`    | the https address at which Claude reaches CustosHome                      |
-| `CUSTOSHOME_ADMIN_EMAIL`   | the first admin; together with a public address the setup page is skipped |
-| `CUSTOSHOME_DOCKER_SOCKET` | another path, or `off` for no Docker                                      |
-| `CUSTOSHOME_PORT`          | port inside the container, default `3000`                                 |
-| `CUSTOSHOME_DATA_DIR`      | data folder, default `/data`                                              |
+| Variable                   | What                                                 |
+| -------------------------- | ---------------------------------------------------- |
+| `CUSTOSHOME_PUBLIC_URL`    | the https address at which Claude reaches CustosHome |
+| `CUSTOSHOME_DOCKER_SOCKET` | another path, or `off` for no Docker                 |
+| `CUSTOSHOME_PORT`          | port inside the container, default `3000`            |
+| `CUSTOSHOME_DATA_DIR`      | data folder, default `/data`                         |
 
 More on these, on the Docker socket and on a data folder on a NAS: [docs/deploy.md](https://github.com/motom001/custoshome/blob/main/docs/deploy.md).

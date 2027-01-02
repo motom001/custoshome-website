@@ -3,18 +3,17 @@
  *
  *   node scripts/screenshots.mjs [out]          default out: assets/screenshots
  *
- * CustosHome must be fresh (not set up yet). The script walks it like a new owner: setup page, password, sign-in,
+ * CustosHome must be fresh (not set up yet). The script walks it like a new owner: setup assistant, sign-in,
  * installs the packages, then photographs every area of the Workbench. Settings:
  *
  *   CUSTOSHOME_URL            where CustosHome answers, default http://localhost:3000
- *   CUSTOSHOME_DATA_DIR       its data folder, for the file SETUP_CODE (or CUSTOSHOME_SETUP_CODE)
  *   CUSTOSHOME_PACKAGES       package archives (.zip) to upload, separated by commas; default: the newest
  *                             "docker" from the published catalogue (CUSTOSHOME_CATALOGUE)
  *   CUSTOSHOME_SHOTS_CHROMIUM another Chromium binary
  *
  * The workflow "Pages" runs it once a week against ghcr.io/motom001/custoshome:next.
  */
-import { mkdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,14 +31,18 @@ const PASSWORD = `Nur-fuer-Bilder-${Math.random().toString(36).slice(2)}-2026`;
 const LANGS = { de: "de-DE", en: "en-GB" };
 const taken = [];
 
-async function setupCode() {
-  if (process.env.CUSTOSHOME_SETUP_CODE) return process.env.CUSTOSHOME_SETUP_CODE.trim();
-  const file = join(process.env.CUSTOSHOME_DATA_DIR ?? "", "SETUP_CODE");
+/** The setup assistant answers as soon as CustosHome has started. */
+async function readyForSetup() {
   for (let i = 0; i < 300; i++) {
-    if (existsSync(file)) return readFileSync(file, "utf8").trim();
+    const state = await fetch(`${BASE}/api/setup`).then(
+      (r) => r.json(),
+      () => null,
+    );
+    if (state?.open) return;
+    if (state) break;
     await new Promise((r) => setTimeout(r, 200));
   }
-  throw new Error(`No setup code in ${file}; set CUSTOSHOME_DATA_DIR or CUSTOSHOME_SETUP_CODE.`);
+  throw new Error(`${BASE} does not wait for its setup: it must be fresh.`);
 }
 
 /** The archives to install: given files, or the newest docker package from the published catalogue. */
@@ -95,7 +98,7 @@ const browser = await chromium.launch(
     : {},
 );
 try {
-  const code = await setupCode();
+  await readyForSetup();
   const archives = await packages();
   const pages = {};
   for (const [lang, locale] of Object.entries(LANGS)) {
@@ -104,29 +107,38 @@ try {
       colorScheme: "light",
       viewport: { width: 1280, height: 800 },
     });
+    // Both are signed in with the same account, whose language is German: each page speaks its own all the same.
+    await context.route("**/api/me", async (route) => {
+      const answer = await route.fetch();
+      const me = await answer.json();
+      await route.fulfill({ response: answer, json: answer.ok() ? { ...me, locale: lang } : me });
+    });
     pages[lang] = await context.newPage();
   }
   const { de, en } = pages;
 
-  // Setup page in both languages, then set up in German.
+  // The setup assistant in both languages; only the German one goes through with it.
   for (const [lang, page] of Object.entries(pages)) {
     await page.goto(BASE);
-    await page.waitForSelector("input[name=code]");
+    const next = () => page.click(".ba-setup button[type=submit]");
+    await next();
+    await page.fill("input[autocomplete=name]", "Admin");
+    await page.fill("input[type=email]", EMAIL);
+    for (const field of await page.locator("input[autocomplete=new-password]").all())
+      await field.fill(PASSWORD);
     await snap(page, lang, "setup");
+    await next();
+    await page.waitForSelector("input[name=address]");
+    await next();
+    await page.waitForSelector(".ba-setup__part");
+    await snap(page, lang, "setup-summary");
   }
-  await de.fill("input[name=code]", code);
-  await de.fill("input[name=email]", EMAIL);
-  await de.fill("input[name=url]", BASE);
-  await Promise.all([de.waitForURL(/\/password\//), de.press("input[name=email]", "Enter")]);
-  const passwordLink = de.url();
-  await snap(de, "de", "password");
-  await en.goto(passwordLink);
-  await snap(en, "en", "password");
-  await de.fill("input[name=password]", PASSWORD);
-  await de.fill("input[name=repeat]", PASSWORD);
-  await de.press("input[name=repeat]", "Enter");
-  await settle(de);
-  for (const page of [de, en]) await signIn(page);
+  await de.click(".ba-setup button[type=submit]");
+  await de.waitForFunction(() => !document.querySelector(".ba-setup__part, .ba-setup__run"));
+  for (const page of [de, en]) {
+    await page.context().clearCookies();
+    await signIn(page);
+  }
 
   // The overview before anything is installed: what CustosHome found on its own.
   for (const [lang, page] of Object.entries(pages)) {
@@ -181,6 +193,12 @@ try {
     await snap(page, lang, "rights");
     await workbench(page, "/ai-assistants", ".ba-ai__copy");
     await snap(page, lang, "ai-assistants");
+    await workbench(page, "/sign-in-protection", "main form");
+    await snap(page, lang, "sign-in-protection");
+    await workbench(page, "/log", ".ba-log-list a");
+    await snap(page, lang, "log");
+    await workbench(page, "/logging", "main form");
+    await snap(page, lang, "logging");
     await workbench(page, "/versions");
     await snap(page, lang, "versions");
     await workbench(page, "", "main");
