@@ -45,6 +45,7 @@ describe("the website", () => {
       "ai-assistants",
       "sign-in-protection",
       "backup",
+      "look",
       "log",
       "health",
       "versions",
@@ -54,6 +55,8 @@ describe("the website", () => {
       const page = (slug) => readFileSync(join(out, lang, "manual", slug, "index.html"), "utf8");
       expect(page("backup")).toContain('id="emergency-sheet"');
       expect(page("log")).toContain('id="errors"');
+      for (const id of ["region", "languages", "designs"])
+        expect(page("look")).toContain(`id="${id}"`);
     }
   });
 

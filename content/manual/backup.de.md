@@ -19,7 +19,7 @@ Mit dem ersten Notfallblatt schaltet sich die nächtliche Sicherung ein, und die
 
 ## Was von selbst passiert
 
-- **Jede Nacht um 02:00 Uhr** entsteht eine Sicherung. Der Container rechnet in UTC; für deine Zeit setz `TZ`, zum Beispiel `TZ=Europe/Berlin`.
+- **Jede Nacht um 02:00 Uhr** entsteht eine Sicherung. Das gilt in der Zeitzone unter **Werkbank → Region** ([Aussehen und Region](look.de.md)).
 - Die neuesten 7 täglichen, 4 wöchentlichen und 3 monatlichen Sicherungen bleiben. Von Hand angelegte bleiben, bis du sie löschst.
 - **Jeden Sonntag** stellt CustosHome die neueste Sicherung zur Probe wieder her, ohne deine Daten anzufassen.
 - Die **Übersicht** sagt dir, wenn eine Sicherung fehlgeschlagen ist oder die letzte älter als zwei Tage ist.

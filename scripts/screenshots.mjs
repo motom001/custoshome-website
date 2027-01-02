@@ -238,6 +238,8 @@ try {
     await snap(page, lang, "errors");
     await workbench(page, "/health", "main");
     await snap(page, lang, "health");
+    await workbench(page, "/region", "main form, main fieldset");
+    await snap(page, lang, "region");
     await workbench(page, "/backup", "main");
     await snap(page, lang, "backup");
     await workbench(page, "/versions");
