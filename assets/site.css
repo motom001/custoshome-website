@@ -1,0 +1,17 @@
+/* The colours of CustosHome for header, footer and manual; loaded after the styles of the family. */
+:root {
+  --ba-accent: #1d5a8f;
+  --ba-accent-soft: #e9f1f8;
+  --ba-highlight: #1d5a8f;
+  --ba-deep: #163a5c;
+  --ba-deep-muted: #c5d6e6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ba-accent: #8cc3f0;
+    --ba-accent-ink: #0f1a24;
+    --ba-accent-soft: #142231;
+    --ba-highlight: #8cc3f0;
+    --ba-deep: #0c2137;
+  }
+}
