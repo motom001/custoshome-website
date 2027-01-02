@@ -11,13 +11,16 @@ CustosHome ist ein Tor zwischen deinem KI-Assistenten und den Systemen deines Zu
 3. [Pakete](packages/): je System ein Paket installieren, aktualisieren, entfernen.
 4. [Verbindungen](connections/): je Gerät oder Dienst eine Verbindung mit Adresse und Zugangsdaten.
 5. [Berechtigungen](rights/): festlegen, welcher Assistent welches Werkzeug nutzen darf.
-6. [Übersicht und Gefunden](overview/): was zu tun ist und was CustosHome im Heimnetz erkannt hat.
-7. [Sicherung](backup/): CustosHome sichern und wiederherstellen.
-8. [Versionen und Updates](versions/), [Mein Konto](account/) und [Deine Daten und Sicherheit](privacy/).
+6. [Mein Bereich](my-area/): Rückfragen beantworten und sehen, was der Assistent für dich getan hat.
+7. [Übersicht und Gefunden](overview/): was zu tun ist und was CustosHome im Heimnetz erkannt hat.
+8. [Sicherung](backup/): CustosHome sichern und wiederherstellen.
+9. [Versionen und Updates](versions/), [Mein Konto](account/) und [Deine Daten und Sicherheit](privacy/).
 
-## Die Werkbank
+## Mein Bereich und die Werkbank
 
-Nach der Anmeldung landest du in der **Werkbank**. Links stehen die Bereiche, in der Mitte die Liste des Bereichs, rechts das, was du gerade bearbeitest. Hinter jeder Überschrift steht ein kleines **?** – es öffnet die passende Seite dieses Handbuchs.
+In [Mein Bereich](my-area/) beantwortest du die Rückfragen deines KI-Assistenten und siehst, was er für dich getan hat. Jeder mit einem Konto hat ihn.
+
+In der **Werkbank** wird CustosHome eingerichtet. Nach der Anmeldung landest du dort, wenn du etwas verwaltest, sonst in Mein Bereich. Links stehen die Bereiche, in der Mitte die Liste des Bereichs, rechts das, was du gerade bearbeitest. Hinter jeder Überschrift steht ein kleines **?** – es öffnet die passende Seite dieses Handbuchs.
 
 | Bereich         | Wofür                                                        |
 | --------------- | ------------------------------------------------------------ |

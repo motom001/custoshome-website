@@ -191,6 +191,13 @@ try {
       .catch(() => {});
     await page.waitForTimeout(3000);
     await snap(page, lang, "overview");
+    // My calls, with one call open: the state of the gateway, called as the person signed in.
+    await page.evaluate(() => fetch("/rest/v1/custoshome/gateway/status"));
+    await page.goto(`${BASE}/my-calls`);
+    await page.waitForSelector(".ba-calls-list a[href^='/my-calls/']", { timeout: 20_000 });
+    await page.locator(".ba-calls-list a[href^='/my-calls/']").first().click();
+    await page.waitForSelector(".ch-ap__card", { timeout: 20_000 });
+    await snap(page, lang, "my-calls");
     await page.goto(`${BASE}/account`);
     await page.waitForSelector(".ba-acc", { timeout: 20_000 });
     await snap(page, lang, "account");
