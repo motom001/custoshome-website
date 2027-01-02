@@ -8,7 +8,7 @@ Was ein KI-Assistent nur mit Rückfrage ändern darf, wartet, bis du selbst Ja s
 2. Du tippst darauf und siehst, wer aus welchem Chat fragt, worum es geht und welche Rechte er dafür braucht. Die Buchstaben sind dieselben wie unter [Berechtigungen](../rights/): C Anlegen, R Lesen, U Ändern, D Löschen, X Ausführen. Unter **Details** steht, was der Assistent genau schickt.
 3. **Zulassen** führt die Änderung aus, **Ablehnen** verwirft sie.
 
-In der Werkbank steht **Rückfragen** direkt unter der Übersicht: in der Mitte die Liste, daneben die gewählte Anfrage. Am Smartphone siehst du zuerst die Liste, dann eine Anfrage nach der anderen; „Anfrage 1 von 3“ steht oben, und die Pfeile führen zu den anderen. Du hast 10 Minuten Zeit. Wartet der Assistent inzwischen nicht mehr, sag ihm kurz, dass es weitergehen kann; dein Ja gilt 5 Minuten und nur für genau diesen Aufruf.
+**Rückfragen** steht in [Mein Bereich](../my-area/): in der Mitte die Liste, daneben die gewählte Anfrage. Am Smartphone siehst du zuerst die Liste, dann eine Anfrage nach der anderen; „Anfrage 1 von 3“ steht oben, und die Pfeile führen zu den anderen. Du hast 10 Minuten Zeit. Wartet der Assistent inzwischen nicht mehr, sag ihm kurz, dass es weitergehen kann; dein Ja gilt 5 Minuten und nur für genau diesen Aufruf.
 
 Den Chat, den Grund und den Zweck eines Plans gibt der Assistent selbst an. CustosHome kann das nicht prüfen.
 

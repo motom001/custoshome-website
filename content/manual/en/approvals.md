@@ -8,7 +8,7 @@ What an AI assistant may change only after asking waits until you say yes yourse
 2. You tap it and see who asks, from which chat, what for, and which rights it needs. The letters are the ones from [Rights](../rights/): C create, R read, U change, D delete, X run. **Details** shows what exactly the assistant sends.
 3. **Allow** makes the change, **Deny** drops it.
 
-In the Workbench, **Approvals** stands right below the overview: the list in the middle, the chosen request beside it. On a phone you see the list first, then one request after the other; it says "Request 1 of 3", and the arrows lead to the others. You have 10 minutes. If the assistant no longer waits by then, tell it that it can go on; your yes counts for 5 minutes and only for exactly this call.
+**Approvals** stands in [My area](../my-area/): the list in the middle, the chosen request beside it. On a phone you see the list first, then one request after the other; it says "Request 1 of 3", and the arrows lead to the others. You have 10 minutes. If the assistant no longer waits by then, tell it that it can go on; your yes counts for 5 minutes and only for exactly this call.
 
 The chat, the reason and the purpose of a plan are the assistant's own words. CustosHome cannot check them.
 

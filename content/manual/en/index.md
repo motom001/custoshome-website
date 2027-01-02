@@ -11,13 +11,16 @@ CustosHome is a gate between your AI assistant and the systems of your home. It 
 3. [Packages](packages/): install, update and remove one package per system.
 4. [Connections](connections/): one connection per device or service, with its address and credentials.
 5. [Rights](rights/): decide which assistant may use which tool.
-6. [Overview and Found](overview/): what needs doing and what CustosHome has recognised in your home network.
-7. [Backup](backup/): back up CustosHome and restore it.
-8. [Versions and updates](versions/), [My account](account/) and [Your data and security](privacy/).
+6. [My area](my-area/): answer what the assistant asks and see what it did for you.
+7. [Overview and Found](overview/): what needs doing and what CustosHome has recognised in your home network.
+8. [Backup](backup/): back up CustosHome and restore it.
+9. [Versions and updates](versions/), [My account](account/) and [Your data and security](privacy/).
 
-## The Workbench
+## My area and the Workbench
 
-After signing in you land in the **Workbench**. The areas are on the left, the list of the area in the middle, and what you are working on right now on the right. Every heading carries a small **?** – it opens the matching page of this manual.
+In [My area](my-area/) you answer what your AI assistant asks and see what it did for you. Everyone with an account has it.
+
+In the **Workbench** CustosHome is set up. You land there after signing in when you manage something, otherwise in My area. The areas are on the left, the list of the area in the middle, and what you are working on right now on the right. Every heading carries a small **?** – it opens the matching page of this manual.
 
 | Area          | What for                                                     |
 | ------------- | ------------------------------------------------------------ |
